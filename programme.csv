@@ -1,1 +1,72 @@
+semaine;jour;date;heure;type;seance;contenu;allure_cible;fc_cible;duree_min;km
+1;lundi;2026-12-28;;OFF;Repos;Rampe de fréquence : la semaine démarre à 3 jours de course;;;0;0
+1;mardi;2026-12-29;09:00;VMA;16×30/30;Éch. 12 min progressif · 16×(30 s à 4:05-4:12 / 30 s footing) · Retour 5 min;4:05-4:12;178-190;30;5.9
+1;mercredi;2026-12-30;09:00;RENFO;Circuit 24 ex. récup 15 s;Gainage 6 · Abdos 6 · Ponts 6 · Hanches 6 — 1 min/ex · 15 s de récup;-;-;30;0
+1;jeudi;2026-12-31;09:00;SEUIL;15 min continu;Éch. 12 min · 15 min à 4:30-4:36 · Retour 5 min;4:30-4:36;168-176;32;6.4
+1;vendredi;2027-01-01;12:30;PISCINE;Récup active 30 min;Nage souple 60-70 % · pas de séries rapides;-;-;30;0
+1;samedi;2027-01-02;;REPOS;Repos complet;Aucune séance — récupération totale;-;-;0;0
+1;dimanche;2027-01-03;09:00;SL;Sortie longue 11 km;Endurance · fin 5 min à 4:50;5:15-5:45;140-155;58;11
+2;lundi;2027-01-04;;OFF;Repos;Pas de séance;;;0;0
+2;mardi;2027-01-05;09:00;VMA;20×30/30;Éch. 12 min · 20×(30 s à 4:05-4:12 / 30 s footing) · Retour 5 min;4:05-4:12;178-190;34;6.6
+2;mercredi;2027-01-06;09:00;RENFO;Circuit 24 ex. récup 15 s;Gainage 6 · Abdos 6 · Ponts 6 · Hanches 6 — 1 min/ex · 15 s de récup;-;-;30;0
+2;jeudi;2027-01-07;09:00;SEUIL;2×10 min;Éch. 12 min · 2×10 min à 4:30-4:36 (récup 2 min footing) · Retour 5 min;4:30-4:36;168-176;36;7.4
+2;vendredi;2027-01-08;12:30;PISCINE;Récup active 30 min;Nage souple 60-70 % · pas de séries rapides;-;-;30;0
+2;samedi;2027-01-09;;REPOS;Repos complet;Aucune séance — récupération totale;-;-;0;0
+2;dimanche;2027-01-10;09:00;SL;Sortie longue 12 km;Endurance · fin 5 min à 4:50;5:15-5:45;140-155;63;12
+3;lundi;2027-01-11;09:00;EF;EF 32 min;Allure conversationnelle — 4e jour de course ajouté cette semaine;5:20-6:00;130-148;32;5.5
+3;mardi;2027-01-12;09:00;VMA;6×60/60;Éch. 12 min · 6×(60 s à 4:05-4:12 / 60 s footing) · Retour 5 min;4:05-4:12;178-190;30;5.7
+3;mercredi;2027-01-13;09:00;RENFO;Circuit 24 ex. récup 12 s;Gainage 6 · Abdos 6 · Ponts 6 · Hanches 6 — 1 min/ex · 12 s de récup;-;-;27;0
+3;jeudi;2027-01-14;09:00;SEUIL;2×12 min;Éch. 12 min · 2×12 min à 4:30-4:36 (récup 2 min footing) · Retour 5 min;4:30-4:36;168-176;43;8.6
+3;vendredi;2027-01-15;12:30;PISCINE;Récup active 30 min;Nage souple 60-70 % · pas de séries rapides;-;-;30;0
+3;samedi;2027-01-16;;REPOS;Repos complet;Aucune séance — récupération totale;-;-;0;0
+3;dimanche;2027-01-17;09:00;SL;Sortie longue 13 km;Endurance · fin 5 min à 4:50;5:15-5:45;140-155;68;13
+4;lundi;2027-01-18;09:00;EF;EF 30 min;Semaine de course : volume allégé;5:20-6:00;130-148;30;5.2
+4;mardi;2027-01-19;09:00;VMA;6×60/60 léger;Éch. 12 min · 6×(60 s à 4:05-4:12 / 60 s footing) · Retour 5 min;4:05-4:12;178-190;28;5.3
+4;mercredi;2027-01-20;09:00;RENFO;Demi-circuit tronc 12 ex.;Gainage 6 + Abdos 6 — 1 min/ex · 15 s de récup;-;-;14;0
+4;jeudi;2027-01-21;09:00;SEUIL;2×8 min;Éch. 12 min · 2×8 min à 4:30-4:36 (récup 2 min footing) · Retour 5 min;4:30-4:36;168-176;33;6.7
+4;vendredi;2027-01-22;12:30;PISCINE;Récup active 25 min;Nage très souple · jambes fraîches pour dimanche;-;-;25;0
+4;samedi;2027-01-23;;REPOS;Repos complet;Veille de course — aucune charge;-;-;0;0
+4;dimanche;2027-01-24;08:00;COURSE;10 km de Montmartre;D+ 153 m · Éch. 10 min + 2-3 lignes droites · Départ prudent sur 2 km · Cible GAP 4:20-4:25;4:20-4:25 GAP;170-178;47;10
+5;lundi;2027-01-25;;OFF;Repos;Décharge après la course;;;0;0
+5;mardi;2027-01-26;09:00;VMA;4×60/60 léger;Éch. 12 min · 4×(60 s à 4:05-4:12 / 60 s footing) · Retour 5 min;4:05-4:12;178-186;25;4.8
+5;mercredi;2027-01-27;09:00;RENFO;Demi-circuit tronc 12 ex.;Gainage 6 + Abdos 6 — 1 min/ex · 15 s de récup;-;-;14;0
+5;jeudi;2027-01-28;09:00;SEUIL;2×9 min;Éch. 12 min · 2×9 min à 4:30-4:36 (récup 2 min footing) · Retour 5 min;4:30-4:36;168-176;37;7.1
+5;vendredi;2027-01-29;12:30;PISCINE;Récup active 25 min;Nage souple 60-70 %;-;-;25;0
+5;samedi;2027-01-30;;REPOS;Repos complet;Aucune séance — récupération totale;-;-;0;0
+5;dimanche;2027-01-31;09:00;SL;Sortie longue 10 km;Endurance · aucune accélération;5:15-5:45;140-155;52;10
+6;lundi;2027-02-01;09:00;EF;EF 30 min;Reprise du volume;5:20-6:00;130-148;30;5.2
+6;mardi;2027-02-02;09:00;VMA;8×60/60;Éch. 12 min · 8×(60 s à 4:05-4:12 / 60 s footing) · Retour 5 min;4:05-4:12;178-190;33;6.6
+6;mercredi;2027-02-03;09:00;RENFO;Circuit 24 ex. récup 10 s;Gainage 6 · Abdos 6 · Ponts 6 · Hanches 6 — 1 min/ex · 10 s de récup;-;-;25;0
+6;jeudi;2027-02-04;09:00;SEUIL;3×9 min;Éch. 12 min · 3×9 min à 4:30-4:36 (récup 2 min footing) · Retour 5 min;4:30-4:36;168-176;48;9.7
+6;vendredi;2027-02-05;12:30;PISCINE;Récup active 35 min;Nage souple + éducatifs;-;-;35;0
+6;samedi;2027-02-06;;REPOS;Repos complet;Aucune séance — récupération totale;-;-;0;0
+6;dimanche;2027-02-07;09:00;SL;Sortie longue 13 km;Endurance · fin 6 min à 4:45;5:15-5:45;140-155;68;13
+7;lundi;2027-02-08;09:00;EF;EF 30 min;+ 4×20 s en côte légère;5:20-6:00;130-148;30;5.2
+7;mardi;2027-02-09;09:00;VMA;10×90/90;Éch. 12 min · 10×(90 s à 4:05-4:12 / 90 s footing) · Retour 5 min;4:05-4:12;178-190;47;9.3
+7;mercredi;2027-02-10;09:00;RENFO;Circuit 24 ex. récup 10 s;Gainage 6 · Abdos 6 · Ponts 6 · Hanches 6 — 1 min/ex · 10 s de récup;-;-;25;0
+7;jeudi;2027-02-11;09:00;SEUIL;3×10 min;Éch. 12 min · 3×10 min à 4:30-4:36 (récup 2 min footing) · Retour 5 min;4:30-4:36;168-176;51;10.4
+7;vendredi;2027-02-12;12:30;PISCINE;Récup active 35 min;Nage souple + éducatifs;-;-;35;0
+7;samedi;2027-02-13;;REPOS;Repos complet;Aucune séance — récupération totale;-;-;0;0
+7;dimanche;2027-02-14;09:00;SL;Sortie longue 14 km;Endurance · 3 km à 4:30 en fin de séance;5:15-5:45;140-155;72;14
+8;lundi;2027-02-15;09:00;EF;EF 30 min;Semaine la plus chargée du plan;5:20-6:00;130-148;30;5.2
+8;mardi;2027-02-16;09:00;VMA;12×90/90;Éch. 12 min · 12×(90 s à 4:05-4:12 / 90 s footing) · Retour 5 min;4:05-4:12;178-190;53;10.6
+8;mercredi;2027-02-17;09:00;RENFO;Circuit 24 ex. récup 10 s;Gainage 6 · Abdos 6 · Ponts 6 · Hanches 6 — 1 min/ex · 10 s de récup;-;-;25;0
+8;jeudi;2027-02-18;09:00;SEUIL;3×12 min;Éch. 12 min · 3×12 min à 4:30-4:36 (récup 2 min footing) · Retour 5 min;4:30-4:36;168-176;57;11.7
+8;vendredi;2027-02-19;12:30;PISCINE;Récup active 35 min;Nage souple · priorité aux jambes;-;-;35;0
+8;samedi;2027-02-20;;REPOS;Repos complet;Aucune séance — récupération totale;-;-;0;0
+8;dimanche;2027-02-21;09:00;SL;Sortie longue 15 km;Endurance · 4 km à 4:25 en fin de séance (répétition course);5:15-5:45;140-155;78;15
+9;lundi;2027-02-22;09:00;EF;EF 30 min;Affûtage : volume −27 %;5:20-6:00;130-148;30;5.2
+9;mardi;2027-02-23;09:00;VMA;8×60/60;Intensité maintenue · volume réduit;4:05-4:12;178-190;33;6.6
+9;mercredi;2027-02-24;09:00;RENFO;Demi-circuit hanches 12 ex.;Ponts 6 + Hanches 6 — 1 min/ex · 15 s de récup;-;-;14;0
+9;jeudi;2027-02-25;09:00;SEUIL;2×10 min;Éch. 12 min · 2×10 min à 4:30-4:36 (récup 2 min) · Retour 5 min;4:30-4:36;168-176;36;7.4
+9;vendredi;2027-02-26;12:30;PISCINE;Récup active 25 min;Nage souple 60-70 %;-;-;25;0
+9;samedi;2027-02-27;;REPOS;Repos complet;Aucune séance — récupération totale;-;-;0;0
+9;dimanche;2027-02-28;09:00;SL;Sortie longue 12 km;Endurance · fin 4 min à 4:22 (allure objectif);5:15-5:45;140-155;63;12
+10;lundi;2027-03-01;;OFF;Repos;Semaine de course;;;0;0
+10;mardi;2027-03-02;09:00;VMA;6×30/30;Dernier travail de vitesse · très court;4:05-4:12;178-188;25;4.8
+10;mercredi;2027-03-03;09:00;RENFO;Demi-circuit tronc 12 ex.;Gainage 6 + Abdos 6 — 1 min/ex · 15 s de récup;-;-;12;0
+10;jeudi;2027-03-04;09:00;SEUIL;2×5 min;Dernier qualitatif — 72 h avant la course;4:30-4:36;168-176;29;5.9
+10;vendredi;2027-03-05;12:30;PISCINE;Récup active 20 min;Nage très souple;-;-;20;0
+10;samedi;2027-03-06;;REPOS;Repos complet;Veille de course — aucune charge;-;-;0;0
+10;dimanche;2027-03-07;08:00;COURSE;Semi marathon de Paris;Objectif B 1h32-1h34 · 2 premiers km à 4:28 puis 4:21-4:24 · 21,097 km;4:21-4:24;170-176;92;21.1
 
