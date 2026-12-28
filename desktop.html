@@ -1,337 +1,288 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<title>Suivi — Semi Paris</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semi Paris 2027 · Suivi Desktop</title>
 <style>
-:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mute:#86868b;--line:rgba(0,0,0,.08);--accent:#6d4aff;--ok:#1faa4b;--warn:#b87700;--bad:#d92c4c;--side:264px;--sh:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.05)}
-@media(prefers-color-scheme:dark){:root{--bg:#0b0b0d;--card:#1c1c1e;--ink:#f5f5f7;--mute:#98989d;--line:rgba(255,255,255,.10);--sh:none}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;display:grid;grid-template-columns:var(--side) 1fr;min-height:100vh}
-aside{position:sticky;top:0;height:100vh;padding:26px 18px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
-.brand{font-size:19px;font-weight:700;letter-spacing:-.02em}
-.brand small{display:block;font-size:12px;font-weight:500;color:var(--mute);letter-spacing:0}
-.weeks{display:grid;gap:4px}
-.weeks button{display:flex;justify-content:space-between;align-items:center;border:0;background:none;color:var(--ink);font:500 14px inherit;padding:8px 12px;border-radius:12px;cursor:pointer;text-align:left}
-.weeks button:hover{background:rgba(109,74,255,.08)}
-.weeks button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:600}
-.weeks .n{font-size:11px;opacity:.7}
-.sidefoot{margin-top:auto;font-size:12px;color:var(--mute)}
-main{padding:28px 34px 60px;max-width:1240px}
-.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:22px}
-h1{font-size:32px;line-height:1.1;letter-spacing:-.03em;margin:0 0 4px}
-.sub{color:var(--mute);font-size:13px}
-.pills{display:flex;gap:8px;flex-wrap:wrap}
-.pills button{border:0;background:var(--card);color:var(--ink);padding:8px 15px;border-radius:999px;font:600 13px inherit;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
-.pills button[aria-pressed="true"]{background:var(--accent);color:#fff;box-shadow:none}
-.layout{display:grid;grid-template-columns:320px 1fr;gap:22px;align-items:start}
-.ring{background:var(--card);border-radius:26px;padding:22px;box-shadow:var(--sh);position:sticky;top:24px}
-.ring svg{display:block;margin:0 auto 8px}
-.ring .big{font-size:36px;font-weight:700;letter-spacing:-.03em;text-align:center}
-.ring .val{text-align:center;font-size:12px;color:var(--mute);margin-top:2px}
-.ring hr{border:0;border-top:1px solid var(--line);margin:18px 0}
-.ring .kv{display:grid;gap:10px}
-.ring .kv div{display:flex;justify-content:space-between;font-size:13px}
-.ring .kv span{color:var(--mute)}
-.ring .kv strong{font-weight:600}
-.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:14px}
-.card{position:relative;border:0;font:inherit;color:inherit;background:var(--card);border-radius:22px;padding:16px 18px 16px 20px;box-shadow:var(--sh);cursor:pointer;text-align:left;overflow:hidden;display:block;width:100%}
-.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--k,#8a8a8e)}
-.card:hover{transform:translateY(-2px);transition:transform .18s ease}
-.card.done{opacity:.6}
-.card h3{margin:0;font-size:16px;letter-spacing:-.01em}
-.card .meta{margin-top:5px;font-size:12.5px;color:var(--mute)}
-.badge{display:inline-block;font:700 10px/1 inherit;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:7px;background:rgba(109,74,255,.12);color:var(--accent);margin-bottom:9px}
-.k-EF{--k:#5ac8fa}.k-SEUIL{--k:#ff9f0a}.k-VMA{--k:#ff375f}.k-SL{--k:#34c759}.k-RENFO{--k:#af52de}.k-PISCINE{--k:#32ade6}.k-REST{--k:#8e8e93}.k-COURSE{--k:#000}.k-TEST{--k:#5e5ce6}
-.check{position:absolute;right:16px;top:16px;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;color:#fff}
-.done .check{background:var(--ok);border-color:var(--ok)}
-dialog{border:0;border-radius:26px;padding:0;width:min(680px,92vw);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.3)}
-dialog::backdrop{background:rgba(0,0,0,.4);backdrop-filter:blur(4px)}
-.dlg{padding:24px 26px 26px}
-.dlg h2{font-size:24px;letter-spacing:-.02em;margin:0 0 2px}
-.dlg .pmeta{color:var(--mute);font-size:13px;margin-bottom:16px}
-.box{background:var(--card);border-radius:16px;padding:12px 15px;margin-bottom:10px;font-size:14px;box-shadow:var(--sh)}
-.box b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700;margin-bottom:4px}
-.exlist{column-count:3;column-gap:16px;font-size:12.5px;line-height:1.5;margin:0;padding-left:16px}
-.exlist li{break-inside:avoid}
-.gr{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
-.gr div{background:var(--card);border-radius:14px;padding:10px 12px;box-shadow:var(--sh)}
-.gr span{display:block;font-size:10.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
-.gr strong{font-size:18px;letter-spacing:-.02em}
-.f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-input,textarea{width:100%;border:0;border-radius:13px;padding:11px 13px;font:15px/1.3 inherit;color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
-textarea{min-height:60px;resize:vertical}
-.btn{width:100%;border:0;border-radius:14px;padding:14px;font:600 15px inherit;background:var(--accent);color:#fff;margin-top:10px;cursor:pointer}
-.btn.ghost{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);margin-top:8px}
-.verdict{font-size:13.5px;margin-bottom:12px;padding:12px 15px;border-radius:15px;background:rgba(31,170,75,.12);color:var(--ok)}
-.verdict.warn{background:rgba(255,159,10,.14);color:var(--warn)}
-.verdict.bad{background:rgba(217,44,76,.12);color:var(--bad)}
-.stats{display:grid;gap:10px}
-.stats .box{display:grid;grid-template-columns:90px 1fr 110px;gap:14px;align-items:center}
-.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
-@media(max-width:900px){body{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:14px 18px;border-right:0;border-bottom:1px solid var(--line)}.weeks{display:flex;gap:6px}.sidefoot{display:none}.layout{grid-template-columns:1fr}.ring{position:static}main{padding:20px 18px 50px}}
+:root{--bg:#0a0a12;--pan:#101019;--card:rgba(255,255,255,.055);--card-b:rgba(255,255,255,.09);--txt:#f4f4f8;--mut:#9a9ab0;--acc:#6d4aff;--acc2:#8f73ff;--ef:#34c98e;--vma:#ff6b6b;--seuil:#ff9f43;--sl:#4da3ff;--ren:#b78cff;--pis:#3ddbd9;--cou:#ffd166}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;display:flex;min-height:100vh}
+aside{width:250px;flex:none;background:var(--pan);border-right:1px solid var(--card-b);padding:24px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.logo{font-size:17px;font-weight:800;letter-spacing:-.3px;padding:0 10px 4px}
+.logo small{display:block;font-size:11.5px;font-weight:500;color:var(--mut);margin-top:3px}
+.navg{margin:16px 0 6px;font-size:10.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.8px;padding:0 10px}
+.witem{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:11px;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--mut);border:1px solid transparent}
+.witem:hover{background:rgba(255,255,255,.04)}
+.witem.on{background:var(--acc);color:#fff}
+.witem .num{flex:none;width:24px;height:24px;border-radius:8px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
+.witem.on .num{background:rgba(255,255,255,.2)}
+.witem .mini{margin-left:auto;font-size:10.5px;font-weight:700}
+.mini.full{color:var(--ef)}.witem.on .mini.full{color:#c9ffe4}
+.navsep{height:1px;background:var(--card-b);margin:14px 6px}
+main{flex:1;padding:28px 34px;max-width:1150px}
+.mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}
+.mhead h1{font-size:26px;font-weight:800;letter-spacing:-.5px}
+.mhead .sub{font-size:13px;color:var(--mut);margin-top:4px}
+.stats{display:flex;gap:10px}
+.stat{background:var(--card);border:1px solid var(--card-b);border-radius:14px;padding:12px 18px;text-align:center}
+.stat b{display:block;font-size:20px;font-weight:800}
+.stat i{font-style:normal;font-size:10.5px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--card-b);border-radius:16px;padding:15px;cursor:pointer;transition:transform .12s,border-color .15s;position:relative}
+.card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.2)}
+.card.today{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 10px 34px rgba(109,74,255,.16)}
+.card.past{opacity:.6}
+.card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.badge{font-size:9.5px;font-weight:800;letter-spacing:.6px;padding:4px 9px;border-radius:99px}
+.badge.ok{background:rgba(52,201,142,.16);color:var(--ef)}
+.datechip{font-size:11px;color:var(--mut)}
+.card h3{font-size:15px;font-weight:700;margin-bottom:4px}
+.card p{font-size:12px;color:var(--mut);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .foot{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap}
+.pill{font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid var(--card-b);color:var(--txt)}
+.sect{margin:30px 0 12px;font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.7px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.6px;padding:9px 10px;border-bottom:1px solid var(--card-b)}
+td{padding:10px;border-bottom:1px solid rgba(255,255,255,.05)}
+tr:hover td{background:rgba(255,255,255,.03)}
+.bar{height:7px;border-radius:4px;background:rgba(255,255,255,.08);min-width:120px;overflow:hidden}
+.bar div{height:100%;background:var(--acc);border-radius:4px}
+.bar.full div{background:var(--ef)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:50;backdrop-filter:blur(4px)}
+.overlay.open{display:flex}
+.modal{width:min(620px,92vw);max-height:84vh;overflow-y:auto;background:#15151f;border:1px solid var(--card-b);border-radius:20px;padding:26px}
+.modal .s-type{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
+.modal h2{font-size:23px;font-weight:800;margin:5px 0 3px;letter-spacing:-.4px}
+.modal .s-meta{font-size:12.5px;color:var(--mut);margin-bottom:16px}
+.block{background:var(--card);border:1px solid var(--card-b);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.block h4{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
+.block p{font-size:14px;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.07)}
+.circ p{font-weight:700;color:var(--ren);margin:9px 0 3px;font-size:12px}
+.circ ul{list-style:none}
+.circ li{display:flex;justify-content:space-between;font-size:13.5px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.circ li em{font-style:normal;color:var(--mut);font-size:12px}
+.rpe{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.rpe button{width:34px;height:34px;border-radius:10px;border:1px solid var(--card-b);background:var(--card);color:var(--txt);font-size:14px;font-weight:700;cursor:pointer}
+.rpe button.on{background:var(--acc);border-color:var(--acc)}
+input.din{width:100%;background:rgba(255,255,255,.07);border:1px solid var(--card-b);border-radius:10px;color:var(--txt);padding:10px 12px;font-size:14px;margin-top:6px}
+.btnrow{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;padding:13px;border-radius:13px;border:0;font-size:14.5px;font-weight:700;color:#fff;background:var(--acc);cursor:pointer}
+.btn.ghost{background:var(--card);border:1px solid var(--card-b);color:var(--txt)}
+.btn.danger{background:rgba(255,107,107,.15);border:1px solid rgba(255,107,107,.4);color:var(--vma)}
+.topbtn{background:var(--card);border:1px solid var(--card-b);color:var(--txt);border-radius:11px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer}
+.topbtn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
 </style>
 </head>
 <body>
 <aside>
-  <div class="brand">Semi Paris<small>Objectif 1h29 · base 1h36:04</small></div>
-  <div class="weeks" id="weeks"></div>
-  <div class="sidefoot">Données locales · sauvegarde automatique</div>
+  <div class="logo">🏃 Semi Paris 2027<small id="acount"></small></div>
+  <div class="navg">Semaines</div>
+  <div id="wnav"></div>
+  <div class="navsep"></div>
+  <div class="witem" id="nav-prog" onclick="go('prog')">📊 &nbsp;Progression</div>
+  <div class="witem" onclick="doExport()">⬇️ &nbsp;Exporter journal</div>
+  <div class="witem" onclick="document.getElementById('imp').click()">⬆️ &nbsp;Importer journal</div>
+  <div class="navsep"></div>
+  <div style="padding:0 10px;font-size:11px;color:var(--mut);line-height:1.6">FCmax 196 · FC seuil 170<br>Seuil 4:30-4:36 · VMA 4:05-4:12<br>Objectif B : 1h32-1h34</div>
 </aside>
-
 <main>
-  <div class="top">
-    <div>
-      <h1 id="title">Semaine 1</h1>
-      <div class="sub" id="sub"></div>
+  <div id="view-week">
+    <div class="mhead">
+      <div><h1 id="wtitle"></h1><div class="sub" id="wsub"></div></div>
+      <div class="stats">
+        <div class="stat"><b id="st-done">0/0</b><i>séances</i></div>
+        <div class="stat"><b id="st-km">0</b><i>km faites</i></div>
+        <div class="stat"><b id="st-seuil">0</b><i>min seuil</i></div>
+      </div>
     </div>
-    <div class="pills" id="pills"></div>
+    <div class="grid" id="grid"></div>
   </div>
-  <div class="layout">
-    <section class="ring" id="ring"></section>
-    <section id="content"></section>
+  <div id="view-prog" class="hidden">
+    <div class="mhead"><div><h1>Progression</h1><div class="sub">Comparaison plan vs réalisé, semaine par semaine</div></div>
+    <button class="topbtn" onclick="go('week')">← Retour au plan</button></div>
+    <table><thead><tr><th>Semaine</th><th>Séances</th><th>Km (fait / plan)</th><th></th><th>Charge semaine</th></tr></thead><tbody id="ptab"></tbody></table>
+    <p style="font-size:12px;color:var(--mut);margin-top:14px">Références : PB semi 1:36:04 (4:33/km) · VDOT ≈ 47 · test de décision : 10 km de Montmartre le 24 janvier (D+ 153 m, lire le GAP).</p>
   </div>
 </main>
-
-<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
-
+<div class="overlay" id="ov" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
+<input type="file" id="imp" accept=".json" style="display:none" onchange="doImport(event)">
 <script>
-const RAW=`1|2026-12-28|09:00|EF|Endurance fondamentale|50|9|5:20–6:00|EF 50 min + 6×20 s lignes droites
-1|2026-12-29|09:00|VMA|VMA 30/30|60|10|4:05–4:12|12 min + 2×8×30 s/30 s + 5 min
-1|2026-12-30|09:00|RENFO|Circuit complet — 24 exercices|30|0|RPE 7|Gainage 6 · Abdos 6 · Ponts 6 · Hanches 6 — 1 min/ex, 15 s de récup
-1|2026-12-30|12:30|PISCINE|Natation technique + endurance|45|0|60–70 %|200 m + 8×50 m technique + 4×100 m allure + 100 m
-1|2026-12-31|09:00|SEUIL|Seuil 3×6 min|60|10|4:30–4:35|12 min + 3×6 min r 1'30 + 5 min
-1|2027-01-01|09:00|EF|EF récupération|35|6|5:20–6:00|EF souple 35 min
-1|2027-01-02||REST|Repos|||Repos complet|Repos complet
-1|2027-01-03|09:00|SL|Sortie longue|75|13|5:15–5:45|SL 1 h 15 en EF
-2|2027-01-04|09:00|EF|Endurance fondamentale|55|10|5:20–6:00|EF 55 min
-2|2027-01-05|09:00|VMA|VMA 30/30 (2×10)|62|11|4:05–4:12|12 min + 2×10×30 s/30 s (r 2 min) + 5 min
-2|2027-01-06|09:00|RENFO|Circuit complet — 24 exercices|30|0|RPE 7|Gainage 6 · Abdos 6 · Ponts 6 · Hanches 6 — 1 min/ex, 15 s de récup
-2|2027-01-06|12:30|PISCINE|Natation technique + endurance|45|0|60–70 %|200 m + 8×50 m technique + 4×100 m allure + 100 m
-2|2027-01-07|09:00|SEUIL|Seuil 3×8 min|70|12|4:28–4:33|12 min + 3×8 min r 1'30 + 5 min
-2|2027-01-08|09:00|EF|EF récupération|40|7|5:20–6:00|EF souple 40 min
-2|2027-01-09||REST|Repos|||Repos complet|Repos complet
-2|2027-01-10|09:00|SL|Sortie longue + 3×5 min semi|80|14|5:15–5:45|SL 1 h 20 dont 3×5 min à allure semi en fin de séance
-3|2027-01-11|09:00|EF|Endurance fondamentale|60|11|5:20–6:00|EF 60 min
-3|2027-01-12|09:00|VMA|VMA 30/30 (3×8)|65|11|4:05–4:12|12 min + 3×8×30 s/30 s (r 2 min) + 5 min
-3|2027-01-13|09:00|RENFO|Circuit complet — récup 12 s|27|0|RPE 7|Gainage 6 · Abdos 6 · Ponts 6 · Hanches 6 — 1 min/ex, récup 12 s
-3|2027-01-13|12:30|PISCINE|Natation technique + endurance|50|0|60–70 %|300 m + 8×50 m technique + 5×100 m allure + 100 m
-3|2027-01-14|09:00|SEUIL|Seuil 2×12 min|72|13|4:28–4:33|12 min + 2×12 min r 2 min + 5 min
-3|2027-01-15|09:00|EF|EF récupération|40|7|5:20–6:00|EF souple 40 min
-3|2027-01-16||REST|Repos|||Repos complet|Repos complet
-3|2027-01-17|09:00|SL|Sortie longue + 4 km semi|90|16|5:15–5:45|SL 1 h 30 dont 4 km continus à allure semi
-4|2027-01-18|09:00|EF|Endurance fondamentale|60|11|5:20–6:00|EF 60 min + 6×20 s lignes droites
-4|2027-01-19|09:00|VMA|VMA 200 m|68|11|49–51 s/200 m|12 min + 2×8×200 m r 45 s + 5 min
-4|2027-01-20|09:00|RENFO|Circuit complet — récup 12 s|27|0|RPE 7|Gainage 6 · Abdos 6 · Ponts 6 · Hanches 6 — 1 min/ex, récup 12 s
-4|2027-01-20|12:30|PISCINE|Natation technique + endurance|50|0|60–70 %|300 m + 8×50 m technique + 5×100 m allure + 100 m
-4|2027-01-21|09:00|SEUIL|Seuil 3×10 min|78|14|4:26–4:31|12 min + 3×10 min r 2 min + 5 min
-4|2027-01-22|09:00|EF|EF récupération|45|8|5:20–6:00|EF souple 45 min
-4|2027-01-23||REST|Repos|||Repos complet|Repos complet
-4|2027-01-24|09:00|SL|Sortie longue + 5 km semi|95|17|5:15–5:45|SL 1 h 35 dont 5 km continus à allure semi
-5|2027-01-25|09:00|EF|Endurance fondamentale|50|9|5:20–6:00|EF 50 min — semaine allégée
-5|2027-01-26|09:00|VMA|VMA 30/30 (12 reps)|58|9|4:05–4:12|12 min + 12×30 s/30 s + 5 min
-5|2027-01-27|09:00|RENFO|Demi-circuit tronc (Gainage + Abdos)|14|0|RPE 6|12 exercices — 1 min/ex, 15 s de récup — semaine allégée
-5|2027-01-27|12:30|PISCINE|Natation souple|45|0|60 %|200 m + 6×50 m technique + 3×100 m allure + 100 m
-5|2027-01-28|09:00|SEUIL|Seuil 2×8 min|62|10|4:29–4:34|12 min + 2×8 min r 1'30 + 5 min
-5|2027-01-29|09:00|EF|EF récupération|35|6|5:20–6:00|EF souple 35 min
-5|2027-01-30||REST|Repos|||Repos complet|Repos complet
-5|2027-01-31|09:00|TEST|Test 5 km maximal|60|12|3:55–4:15|12 min + 5 km à fond chronométré + 8 km EF — recalibrage des allures
-6|2027-02-01|09:00|EF|Endurance fondamentale|60|11|5:15–5:55|EF 60 min
-6|2027-02-02|09:00|VMA|VMA 200 m (2×6)|66|11|49–51 s/200 m|12 min + 2×6×200 m r 45 s + 5 min
-6|2027-02-03|09:00|RENFO|Circuit complet — récup 10 s|25|0|RPE 7|Gainage 6 · Abdos 6 · Ponts 6 · Hanches 6 — 1 min/ex, récup 10 s
-6|2027-02-03|12:30|PISCINE|Natation technique + endurance|50|0|60–70 %|300 m + 8×50 m technique + 5×100 m allure + 100 m
-6|2027-02-04|09:00|SEUIL|Seuil 4×8 min|80|14|4:25–4:30|12 min + 4×8 min r 1'30 + 5 min
-6|2027-02-05|09:00|EF|EF récupération|40|7|5:20–6:00|EF souple 40 min
-6|2027-02-06||REST|Repos|||Repos complet|Repos complet
-6|2027-02-07|09:00|SL|Sortie longue + 2×4 km semi|100|18|5:15–5:45|SL 1 h 40 dont 2×4 km à allure semi r 3 min
-7|2027-02-08|09:00|EF|Endurance fondamentale|60|11|5:15–5:55|EF 60 min + 6×20 s lignes droites
-7|2027-02-09|09:00|VMA|VMA 300 m|70|11|74–77 s/300 m|12 min + 2×5×300 m r 100 m + 5 min
-7|2027-02-10|09:00|RENFO|Circuit complet — récup 10 s|25|0|RPE 7|Gainage 6 · Abdos 6 · Ponts 6 · Hanches 6 — 1 min/ex, récup 10 s
-7|2027-02-10|12:30|PISCINE|Natation technique + endurance|50|0|60–70 %|300 m + 8×50 m technique + 5×100 m allure + 100 m
-7|2027-02-11|09:00|SEUIL|Seuil 2×15 min|85|15|4:24–4:29|12 min + 2×15 min r 2 min + 5 min
-7|2027-02-12|09:00|EF|EF récupération|45|8|5:20–6:00|EF souple 45 min
-7|2027-02-13||REST|Repos|||Repos complet|Repos complet
-7|2027-02-14|09:00|SL|Sortie longue + 2×5 km semi|105|19|5:15–5:45|SL 1 h 45 dont 2×5 km à allure semi r 3 min
-8|2027-02-15|09:00|EF|Endurance fondamentale|60|11|5:15–5:55|EF 60 min
-8|2027-02-16|09:00|VMA|VMA 400 m|72|12|99–104 s/400 m|12 min + 2×4×400 m r 200 m + 5 min
-8|2027-02-17|09:00|RENFO|Circuit complet — récup 10 s|25|0|RPE 7|Gainage 6 · Abdos 6 · Ponts 6 · Hanches 6 — 1 min/ex, récup 10 s
-8|2027-02-17|12:30|PISCINE|Natation technique + endurance|50|0|60–70 %|300 m + 8×50 m technique + 5×100 m allure + 100 m
-8|2027-02-18|09:00|SEUIL|Seuil 3×12 min|88|16|4:24–4:30|12 min + 3×12 min r 2 min + 5 min
-8|2027-02-19|09:00|EF|EF récupération|45|8|5:20–6:00|EF souple 45 min
-8|2027-02-20||REST|Repos|||Repos complet|Repos complet
-8|2027-02-21|09:00|SL|Répétition générale 20 km|110|20|5:15–5:45|SL 1 h 50 dont 12 km continus à allure semi — tenue, ravito, allure
-9|2027-02-22|09:00|EF|Endurance fondamentale|50|9|5:15–5:55|EF 50 min
-9|2027-02-23|09:00|VMA|VMA 200 m (2×5)|62|10|47–49 s/200 m|12 min + 2×5×200 m r 45 s + 5 min
-9|2027-02-24|09:00|RENFO|Demi-circuit hanches (Ponts + Hanches)|14|0|RPE 6|12 exercices — 1 min/ex, 15 s de récup — affûtage
-9|2027-02-24|12:30|PISCINE|Natation souple|40|0|60 %|200 m + 6×50 m technique + 3×100 m allure + 100 m
-9|2027-02-25|09:00|SEUIL|Seuil 2×10 min|72|12|4:20–4:26|12 min + 2×10 min r 2 min + 5 min
-9|2027-02-26|09:00|EF|EF récupération|30|5|5:20–6:00|EF souple 30 min
-9|2027-02-27||REST|Repos|||Repos complet|Repos complet
-9|2027-02-28|09:00|SL|Sortie longue|70|12|5:15–5:45|SL 1 h 10 dont 3 km à allure semi en fin de séance
-10|2027-03-01|09:00|EF|Endurance fondamentale|40|7|5:15–5:55|EF 40 min
-10|2027-03-02|09:00|VMA|VMA 30/30 activation|50|8|3:58–4:05|12 min + 10×30 s/30 s + 5 min
-10|2027-03-03|09:00|RENFO|Demi-circuit tronc (Gainage + Abdos)|12|0|RPE 6|12 exercices — 1 min/ex, 10 s de récup — activation
-10|2027-03-03|12:30|PISCINE|Natation souple|30|0|55–60 %|200 m + 6×50 m technique + 200 m souple
-10|2027-03-04|09:00|SEUIL|Seuil 2×6 min|55|9|4:18–4:24|12 min + 2×6 min r 2 min + 5 min — dernière séance qualité
-10|2027-03-05|09:00|EF|EF très souple|25|4|5:20–6:00|EF 25 min + 4 lignes droites
-10|2027-03-06||REST|Repos — veille de course|||Repos complet|Repos complet
-10|2027-03-07|09:00|COURSE|COURSE — Semi de Paris|89|21.1|4:12–4:14|Objectif A 1h29 (4:12–4:14) · B 1h31–1h33 (4:20–4:25) · C 1h35 (4:30)`;
-
-const RENFO_A=["Planche classique 1'","Planche latérale G 1'","Planche latérale D 1'","Planche inversée 1'","Planche latérale plongées G 1'","Planche latérale plongées D 1'","Jambes levées — touches de sol 1'","Bicycles 1'","Crunchs rameur 2 jambes 1'","Crunchs rameur 1 jambe 1'","Crunchs croisés 1'","Hollow hold 1'","Pont fessier 1'","Pont 1 jambe G 1'","Pont 1 jambe D 1'","Battements de jambes 1'","Descentes jambes tendues 1'","Cercles de jambes en U 1'","Couché côté G — montées de genou explosives 1'","Couché côté G — jambe tendue montées/descentes 1'","Couché côté G — maintien jambe tendue 1'","Couché côté D — clams 1'","Couché côté D — jambe tendue montées/descentes 1'","Couché côté D — maintien jambe tendue 1'"];
-
-const S = RAW.trim().split("\n").map((l,i)=>{const [w,d,h,k,n,dur,km,p,c]=l.split("|");return {id:i,w:+w,d,h,k,n,dur:dur?+dur:0,km:km?+km:0,p,c}});
-const DAYS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
-const MONTHS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
-const STORE="s129_desktop_v3";
-const RUNK=["EF","SL","SEUIL","VMA","COURSE","TEST"];
-let db = JSON.parse(localStorage.getItem(STORE)||"{}");
-let week=1, filter="ALL", view="week";
-const save=()=>localStorage.setItem(STORE,JSON.stringify(db));
-const dt=s=>new Date(s+"T12:00:00");
-const fmt=s=>{const x=dt(s);return DAYS[x.getDay()]+" "+x.getDate()+" "+MONTHS[x.getMonth()]};
-const act=s=>db[s.id]||{};
-const paceMin=p=>{const m=p.match(/(\d):(\d{2})/);return m?+m[1]*60+ +m[2]:null};
-const mmss=v=>Math.floor(v/60)+"'" + String(Math.round(v%60)).padStart(2,"0");
-
-function analyze(s){
-  const a=act(s); if(!a.done||s.k==="RENFO"||s.k==="PISCINE"||s.k==="REST"||s.k==="COURSE") return null;
-  const out=[];let lvl="ok";
-  if(a.dur&&s.dur){const dd=a.dur-s.dur;
-    if(Math.abs(dd)<=6) out.push("Durée conforme ("+a.dur+" min)");
-    else {out.push((dd<0?"Séance écourtée de ":"Séance allongée de ")+Math.abs(dd)+" min");lvl="warn";}}
-  if(a.km&&s.km){const dk=(a.km-s.km).toFixed(1);out.push("Distance "+(dk>=0?"+":"")+dk+" km / prévu");}
-  if(a.dur&&a.km&&s.p){const real=a.dur/a.km,tgt=paceMin(s.p);
-    if(tgt){const diff=real-tgt;out.push("Allure réelle "+mmss(real)+"/km vs cible "+s.p+"/km");
-      if(s.k==="EF"||s.k==="SL"){
-        if(diff<-20){out.push("Nettement plus rapide que la zone EF : risque de surcharge");lvl="bad";}
-        else if(diff<-8){out.push("Un peu trop rapide pour l'endurance fondamentale");lvl="warn";}
-        else out.push("Allure dans la zone d'endurance");}
-      else{
-        if(diff>6){out.push("Allure cible non tenue (+"+Math.round(diff)+" s/km)");lvl="bad";}
-        else if(diff<-6){out.push("Plus rapide que la cible : qualité dérivée vers l'allure course");lvl="warn";}
-        else out.push("Allure cible respectée");}}}
-  if(a.rpe>=8){out.push("RPE "+a.rpe+"/10 : charge élevée pour une séance de développement");if(lvl==="ok")lvl="warn";}
-  else if(a.rpe) out.push("RPE "+a.rpe+"/10 : charge cohérente");
-  if(a.fc&&s.k==="EF"&&a.fc>150){out.push("FC moyenne élevée ("+a.fc+" bpm) sur séance facile");if(lvl==="ok")lvl="warn";}
-  if(a.fc&&s.k==="SEUIL"){
-    const ref=170;
-    if(a.fc<=156) out.push("FC "+a.fc+" bpm sous la FC seuil de référence ("+ref+" bpm) : séance maîtrisée");
-    else if(a.fc<=176) out.push("FC "+a.fc+" bpm proche du seuil de référence ("+ref+" bpm) : conforme");
-    else {out.push("FC "+a.fc+" bpm au-dessus du seuil de référence ("+ref+" bpm)"); if(lvl==="ok")lvl="warn";}
+const TYPES={EF:"EASY RUN",VMA:"VMA",SEUIL:"SEUIL",SL:"SORTIE LONGUE",RENFO:"RENFO",PISCINE:"PISCINE",COURSE:"COURSE",REPOS:"REPOS"};
+const TC={EF:"#34c98e",VMA:"#ff6b6b",SEUIL:"#ff9f43",SL:"#4da3ff",RENFO:"#b78cff",PISCINE:"#3ddbd9",COURSE:"#ffd166",REPOS:"#5b5b74"};
+const WN=["","démarrage 3 jours","3 jours","+1 jour (4 jours)","course Montmartre","décharge","reprise volume","montée","pic · 39 km","affûtage","course"];
+const D=[
+[1,"lun","2026-12-28","","REPOS","Repos","Rampe : semaine à 3 jours de course","",0,0],
+[1,"mar","2026-12-29","09:00","VMA","16×30/30","Éch. 12 min · 16×(30 s 4:05-4:12 / 30 s footing) · Retour 5 min","4:05-4:12 · FC 178-190",30,5.9],
+[1,"mer","2026-12-30","09:00","RENFO","Circuit 24 ex.","Gainage 6 · Abdos 6 · Ponts 6 · Hanches 6 · 1 min/ex · réc 15 s","—",30,0],
+[1,"jeu","2026-12-31","09:00","SEUIL","15 min continu","Éch. 12 min · 15 min à 4:30-4:36 · Retour 5 min","4:30-4:36 · FC 168-176",32,6.4],
+[1,"ven","2027-01-01","12:30","PISCINE","Récup active 30 min","Nage souple 60-70 %, pas de séries rapides","—",30,0],
+[1,"sam","2027-01-02","","REPOS","Repos complet","Samedi = repos","",0,0],
+[1,"dim","2027-01-03","09:00","SL","Sortie longue 11 km","Endurance · fin 5 min à 4:50","5:15-5:45 · FC 140-155",58,11],
+[2,"lun","2027-01-04","","REPOS","Repos","Pas de séance","",0,0],
+[2,"mar","2027-01-05","09:00","VMA","20×30/30","Éch. 12 min · 20×(30 s / 30 s) · Retour 5 min","4:05-4:12 · FC 178-190",34,6.6],
+[2,"mer","2027-01-06","09:00","RENFO","Circuit 24 ex.","1 min/ex · réc 15 s","—",30,0],
+[2,"jeu","2027-01-07","09:00","SEUIL","2×10 min","Éch. 12 min · 2×10 min 4:30-4:36 (réc 2 min) · Retour 5 min","4:30-4:36 · FC 168-176",36,7.4],
+[2,"ven","2027-01-08","12:30","PISCINE","Récup active 30 min","Nage souple 60-70 %","—",30,0],
+[2,"sam","2027-01-09","","REPOS","Repos complet","Samedi = repos","",0,0],
+[2,"dim","2027-01-10","09:00","SL","Sortie longue 12 km","Endurance · fin 5 min à 4:50","5:15-5:45 · FC 140-155",63,12],
+[3,"lun","2027-01-11","09:00","EF","EF 32 min","Allure conversationnelle — 4ᵉ jour ajouté","5:20-6:00 · FC 130-148",32,5.5],
+[3,"mar","2027-01-12","09:00","VMA","6×60/60","Éch. 12 min · 6×(60 s / 60 s) · Retour 5 min","4:05-4:12 · FC 178-190",30,5.7],
+[3,"mer","2027-01-13","09:00","RENFO","Circuit 24 ex.","1 min/ex · réc 12 s","—",27,0],
+[3,"jeu","2027-01-14","09:00","SEUIL","2×12 min","Éch. 12 min · 2×12 min (réc 2 min) · Retour 5 min","4:30-4:36 · FC 168-176",43,8.6],
+[3,"ven","2027-01-15","12:30","PISCINE","Récup active 30 min","Nage souple 60-70 %","—",30,0],
+[3,"sam","2027-01-16","","REPOS","Repos complet","Samedi = repos","",0,0],
+[3,"dim","2027-01-17","09:00","SL","Sortie longue 13 km","Endurance · fin 5 min à 4:50","5:15-5:45 · FC 140-155",68,13],
+[4,"lun","2027-01-18","09:00","EF","EF 30 min","Semaine de course · allégé","5:20-6:00 · FC 130-148",30,5.2],
+[4,"mar","2027-01-19","09:00","VMA","6×60/60 léger","Éch. 12 min · 6×(60 s / 60 s) · Retour 5 min","4:05-4:12 · FC 178-190",28,5.3],
+[4,"mer","2027-01-20","09:00","RENFO","Demi-circuit tronc","Gainage 6 + Abdos 6 · réc 15 s","—",14,0],
+[4,"jeu","2027-01-21","09:00","SEUIL","2×8 min","Éch. 12 min · 2×8 min (réc 2 min) · Retour 5 min","4:30-4:36 · FC 168-176",33,6.7],
+[4,"ven","2027-01-22","12:30","PISCINE","Récup active 25 min","Nage très souple · jambes fraîches pour dimanche","—",25,0],
+[4,"sam","2027-01-23","","REPOS","Repos complet","Veille de course","",0,0],
+[4,"dim","2027-01-24","08:00","COURSE","10 km de Montmartre","D+ 153 m · Éch. 10 min + lignes droites · Départ prudent 2 km · Cible GAP 4:20-4:25","GAP 4:20-4:25 · FC 170-178",47,10],
+[5,"lun","2027-01-25","","REPOS","Repos","Décharge après la course","",0,0],
+[5,"mar","2027-01-26","09:00","VMA","4×60/60 léger","Éch. 12 min · 4×(60 s / 60 s) · Retour 5 min","4:05-4:12 · FC 178-186",25,4.8],
+[5,"mer","2027-01-27","09:00","RENFO","Demi-circuit tronc","Gainage 6 + Abdos 6 · réc 15 s","—",14,0],
+[5,"jeu","2027-01-28","09:00","SEUIL","2×9 min","Éch. 12 min · 2×9 min (réc 2 min) · Retour 5 min","4:30-4:36 · FC 168-176",37,7.1],
+[5,"ven","2027-01-29","12:30","PISCINE","Récup active 25 min","Nage souple 60-70 %","—",25,0],
+[5,"sam","2027-01-30","","REPOS","Repos complet","Samedi = repos","",0,0],
+[5,"dim","2027-01-31","09:00","SL","Sortie longue 10 km","Endurance pure · aucune accélération","5:15-5:45 · FC 140-155",52,10],
+[6,"lun","2027-02-01","09:00","EF","EF 30 min","Reprise du volume","5:20-6:00 · FC 130-148",30,5.2],
+[6,"mar","2027-02-02","09:00","VMA","8×60/60","Éch. 12 min · 8×(60 s / 60 s) · Retour 5 min","4:05-4:12 · FC 178-190",33,6.6],
+[6,"mer","2027-02-03","09:00","RENFO","Circuit 24 ex.","1 min/ex · réc 10 s","—",25,0],
+[6,"jeu","2027-02-04","09:00","SEUIL","3×9 min","Éch. 12 min · 3×9 min (réc 2 min) · Retour 5 min","4:30-4:36 · FC 168-176",48,9.7],
+[6,"ven","2027-02-05","12:30","PISCINE","Récup active 35 min","Nage souple + éducatifs","—",35,0],
+[6,"sam","2027-02-06","","REPOS","Repos complet","Samedi = repos","",0,0],
+[6,"dim","2027-02-07","09:00","SL","Sortie longue 13 km","Endurance · fin 6 min à 4:45","5:15-5:45 · FC 140-155",68,13],
+[7,"lun","2027-02-08","09:00","EF","EF 30 min + lignes","+ 4×20 s en côte légère","5:20-6:00 · FC 130-148",30,5.2],
+[7,"mar","2027-02-09","09:00","VMA","10×90/90","Éch. 12 min · 10×(90 s / 90 s) · Retour 5 min","4:05-4:12 · FC 178-190",47,9.3],
+[7,"mer","2027-02-10","09:00","RENFO","Circuit 24 ex.","1 min/ex · réc 10 s","—",25,0],
+[7,"jeu","2027-02-11","09:00","SEUIL","3×10 min","Éch. 12 min · 3×10 min (réc 2 min) · Retour 5 min","4:30-4:36 · FC 168-176",51,10.4],
+[7,"ven","2027-02-12","12:30","PISCINE","Récup active 35 min","Nage souple + éducatifs","—",35,0],
+[7,"sam","2027-02-13","","REPOS","Repos complet","Samedi = repos","",0,0],
+[7,"dim","2027-02-14","09:00","SL","Sortie longue 14 km","Endurance · 3 km à 4:30 en fin de séance","5:15-5:45 · FC 140-155",72,14],
+[8,"lun","2027-02-15","09:00","EF","EF 30 min","Semaine la plus chargée du plan","5:20-6:00 · FC 130-148",30,5.2],
+[8,"mar","2027-02-16","09:00","VMA","12×90/90","Éch. 12 min · 12×(90 s / 90 s) · Retour 5 min","4:05-4:12 · FC 178-190",53,10.6],
+[8,"mer","2027-02-17","09:00","RENFO","Circuit 24 ex.","1 min/ex · réc 10 s","—",25,0],
+[8,"jeu","2027-02-18","09:00","SEUIL","3×12 min","Éch. 12 min · 3×12 min (réc 2 min) · Retour 5 min","4:30-4:36 · FC 168-176",57,11.7],
+[8,"ven","2027-02-19","12:30","PISCINE","Récup active 35 min","Nage souple · priorité aux jambes","—",35,0],
+[8,"sam","2027-02-20","","REPOS","Repos complet","Samedi = repos","",0,0],
+[8,"dim","2027-02-21","09:00","SL","Sortie longue 15 km","Endurance · 4 km à 4:25 (répétition course)","5:15-5:45 · FC 140-155",78,15],
+[9,"lun","2027-02-22","09:00","EF","EF 30 min","Affûtage · volume −27 %","5:20-6:00 · FC 130-148",30,5.2],
+[9,"mar","2027-02-23","09:00","VMA","8×60/60","Intensité maintenue · volume réduit","4:05-4:12 · FC 178-190",33,6.6],
+[9,"mer","2027-02-24","09:00","RENFO","Demi-circuit hanches","Ponts 6 + Hanches 6 · réc 15 s","—",14,0],
+[9,"jeu","2027-02-25","09:00","SEUIL","2×10 min","Éch. 12 min · 2×10 min (réc 2 min) · Retour 5 min","4:30-4:36 · FC 168-176",36,7.4],
+[9,"ven","2027-02-26","12:30","PISCINE","Récup active 25 min","Nage souple 60-70 %","—",25,0],
+[9,"sam","2027-02-27","","REPOS","Repos complet","Samedi = repos","",0,0],
+[9,"dim","2027-02-28","09:00","SL","Sortie longue 12 km","Endurance · fin 4 min à 4:22 (allure objectif)","5:15-5:45 · FC 140-155",63,12],
+[10,"lun","2027-03-01","","REPOS","Repos","Semaine de course","",0,0],
+[10,"mar","2027-03-02","09:00","VMA","6×30/30","Dernier travail de vitesse · très court","4:05-4:12 · FC 178-188",25,4.8],
+[10,"mer","2027-03-03","09:00","RENFO","Demi-circuit tronc","Gainage 6 + Abdos 6 · réc 15 s","—",12,0],
+[10,"jeu","2027-03-04","09:00","SEUIL","2×5 min","Dernier qualitatif — 72 h avant la course","4:30-4:36 · FC 168-176",29,5.9],
+[10,"ven","2027-03-05","12:30","PISCINE","Récup active 20 min","Nage très souple","—",20,0],
+[10,"sam","2027-03-06","","REPOS","Repos complet","Veille de course","",0,0],
+[10,"dim","2027-03-07","08:00","COURSE","Semi marathon de Paris","Objectif B 1h32-1h34 · 2 premiers km à 4:28 puis 4:21-4:24","4:21-4:24 · FC 170-176",92,21.1]
+];
+const CIRCUIT={Gainage:["Planche classique (frontale)","Planche latérale gauche","Planche latérale droite","Planche inversée sur avant-bras","Planche lat. avec plongées — gauche","Planche lat. avec plongées — droite"],Abdos:["Jambes levées — touches de sol côté à côté","Coupes de pied vélo (bicycles)","Crunchs rameur — deux jambes","Crunchs rameur — une jambe","Crunchs croisés bras/jambe opposés","Hollow hold — bras et jambes levés"],Ponts:["Pont fessier classique","Pont sur une jambe — gauche","Pont sur une jambe — droite","Battements de jambes en position crunch","Descentes de jambes tendues jusqu'à l'angle droit","Cercles de jambes en forme de U"],Hanches:["Couché côté gauche — montées de genou explosives","Couché côté g. — jambe tendue montées/descentes","Couché côté g. — maintien statique jambe tendue","Couché côté droit — clams (montées de genou)","Couché côté d. — jambe tendue montées/descentes","Couché côté d. — maintien statique jambe tendue"]};
+let LOG=JSON.parse(localStorage.getItem("sp27-log")||"{}");
+let curW=1,rpeSel=null,sheetDate=null;
+const JD=["lun","mar","mer","jeu","ven","sam","dim"],MN=["janv.","févr.","mars","avr."];
+function iso(d){return d.toISOString().slice(0,10)}
+function fmt(d){const x=new Date(d+"T12:00:00");return JD[(x.getDay()+6)%7]+" "+x.getDate()+" "+MN[x.getMonth()-1]}
+function save(){localStorage.setItem("sp27-log",JSON.stringify(LOG))}
+function trainings(){return D.filter(r=>r[5]!=="REPOS")}
+function renderNav(){
+  const el=document.getElementById("wnav");el.innerHTML="";
+  for(let w=1;w<=10;w++){
+    const wd=D.filter(r=>r[0]===w&&r[5]!=="REPOS");
+    const dn=wd.filter(r=>LOG[r[2]]?.statut==="fait").length;
+    const a=document.createElement("div");a.className="witem"+(w===curW&&document.getElementById("view-prog").classList.contains("hidden")?" on":"");
+    a.innerHTML=`<span class="num">${w}</span><span>Semaine ${w}</span><span class="mini ${dn===wd.length?"full":""}">${dn}/${wd.length}</span>`;
+    a.onclick=()=>{curW=w;go("week")};el.appendChild(a);
   }
-  return {lvl,lines:out};
+  document.getElementById("nav-prog").classList.toggle("on",!document.getElementById("view-prog").classList.contains("hidden"));
 }
-
-const weeksModal=[...new Set(S.map(s=>s.w))];
-document.getElementById("weeks").innerHTML = weeksModal.map(w=>{
-  const ws=S.filter(s=>s.w===w&&s.k!=="REST");
-  const done=ws.filter(s=>act(s).done).length;
-  return `<button data-w="${w}" aria-pressed="${w===week}"><span>Semaine ${w}</span><span class="n">${done}/${ws.length}</span></button>`;
-}).join("");
-document.querySelectorAll("#weeks button").forEach(b=>b.onclick=()=>{week=+b.dataset.w;render();});
-
-const PILLS=[["ALL","Tout"],["RUN","Running"],["RENFO","Renfo"],["PISCINE","Piscine"],["REST","Repos"],["STATS","Progression"]];
-document.getElementById("pills").innerHTML=PILLS.map(([k,l])=>`<button data-f="${k}" aria-pressed="${k===filter}">${l}</button>`).join("");
-document.querySelectorAll("#pills button").forEach(b=>b.onclick=()=>{filter=b.dataset.f;render();});
-
-function render(){
-  document.querySelectorAll("#weeks button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.w===week));
-  document.querySelectorAll("#pills button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===filter));
-  const wk=S.filter(s=>s.w===week);
-  const first=dt(wk[0].d),last=dt(wk[wk.length-1].d);
-  document.getElementById("title").textContent="Semaine "+week;
-  document.getElementById("sub").textContent=first.getDate()+" "+MONTHS[first.getMonth()]+" → "+last.getDate()+" "+MONTHS[last.getMonth()]+" · Semi de Paris le 7 mars 2027";
-
-  const global=S.filter(s=>s.k!=="REST");
-  const done=global.filter(s=>act(s).done).length;
-  const pct=Math.round(done/global.length*100);
-  const wkKm=wk.reduce((t,s)=>t+s.km,0);
-  document.getElementById("ring").innerHTML=`
-    <svg viewBox="0 0 160 160" width="160" height="160" aria-hidden="true">
-      <circle cx="80" cy="80" r="62" fill="none" stroke="var(--line)" stroke-width="14"/>
-      <circle cx="80" cy="80" r="62" fill="none" stroke="var(--accent)" stroke-width="14" stroke-linecap="round"
-        stroke-dasharray="389.6" stroke-dashoffset="${(389.6*(1-pct/100)).toFixed(1)}" transform="rotate(-90 80 80)"/>
-      <text x="80" y="76" text-anchor="middle" font-size="34" font-weight="700" fill="currentColor">${pct}%</text>
-      <text x="80" y="98" text-anchor="middle" font-size="12" fill="currentColor" opacity=".55">du programme</text>
-    </svg>
-    <div class="big">${done}/${global.length}</div>
-    <div class="val">séances réalisées</div>
-    <hr/>
-    <div class="kv">
-      <div><span>Km prévus (semaine)</span><strong>${wkKm.toFixed(1).replace(/\.0$/,"")} km</strong></div>
-      <div><span>Séances (semaine)</span><strong>${wk.length}</strong></div>
-      <div><span>Jours restants</span><strong>${Math.max(0,Math.ceil((dt("2027-03-07")-new Date())/86400000))}</strong></div>
-      <div><span>Objectif course</span><strong>1 h 29</strong></div>
-    </div>`;
-
-  if(filter==="STATS"){renderStats();return;}
-  const list=wk.filter(s=>filter==="ALL"||(filter==="RUN"?RUNK.includes(s.k):s.k===filter));
-  document.getElementById("content").innerHTML=`<div class="cols">`+list.map(s=>{
-    const a=act(s);
-    return `<button class="card k-${s.k} ${a.done?"done":""}" data-id="${s.id}">
-      <span class="badge">${s.k}</span><span class="check">${a.done?"✓":""}</span>
-      <h3>${s.n}</h3>
-      <div class="meta">${fmt(s.d)}${s.h?" · "+s.h:""}</div>
-      <div class="meta">${s.dur?s.dur+" min":""}${s.km?" · "+s.km+" km":""}${s.p?" · "+s.p:""}</div>
-    </button>`}).join("")+`</div>`;
-  document.querySelectorAll(".card").forEach(c=>c.onclick=()=>openDlg(S[+c.dataset.id]));
-}
-
-function renderStats(){
-  const weeks=[...new Set(S.map(s=>s.w))];
-  const rows=weeks.map(w=>{
-    const ss=S.filter(s=>s.w===w&&s.k!=="REST");
-    const d=ss.filter(s=>act(s).done).length;
-    const km=ss.filter(s=>act(s).done).reduce((t,s)=>t+(act(s).km||s.km),0);
-    const planned=ss.reduce((t,s)=>t+s.km,0);
-    return {w,d,tot:ss.length,km,planned};
+function renderWeek(){
+  document.getElementById("wtitle").textContent="Semaine "+curW+" — "+WN[curW];
+  const wd=D.filter(r=>r[0]===curW);
+  const tr=wd.filter(r=>r[5]!=="REPOS"),dn=tr.filter(r=>LOG[r[2]]?.statut==="fait");
+  document.getElementById("wsub").textContent=dn.length+"/"+tr.length+" séances faites · " + tr.length+" séances planifiées";
+  document.getElementById("st-done").textContent=dn.length+"/"+tr.length;
+  let km=0;dn.forEach(r=>km+=LOG[r[2]].km||r[9]);
+  document.getElementById("st-km").textContent=km.toFixed(1).replace(".",",");
+  document.getElementById("st-seuil").textContent=wd.filter(r=>r[5]==="SEUIL"&&LOG[r[2]]?.statut==="fait").reduce((s,r)=>s+(LOG[r[2]].km||r[9]),0).toFixed(1).replace(".",",");
+  const g=document.getElementById("grid"),t=iso(new Date());g.innerHTML="";
+  wd.forEach(r=>{
+    const[T,,date,time,type,name,desc,pace,dur,kms]=r,f=LOG[date]?.statut==="fait";
+    const c=document.createElement("div");c.className="card"+(f?" ":"")+(date<t?" past":"")+(date===t?" today":"");
+    c.innerHTML=`<div class="top"><span class="badge" style="background:${TC[type]}22;color:${TC[type]}">${TYPES[type]}</span>
+    <span class="datechip">${fmt(date)}${time?" · "+time:""}</span></div>
+    <h3>${name}</h3><p>${desc}</p>
+    <div class="foot">${pace&&pace!=="—"?`<span class="pill">${pace.split("·")[0].trim()}</span>`:""}${dur?`<span class="pill">${dur} min</span>`:""}${kms?`<span class="pill">${kms} km</span>`:""}${f?'<span class="badge ok">FAITE ✓</span>':""}</div>`;
+    c.onclick=()=>openModal(r);g.appendChild(c);
   });
-  const maxKm=Math.max(...rows.map(r=>r.planned),1);
-  document.getElementById("content").innerHTML=`<div class="stats">`+rows.map(r=>
-    `<div class="box"><strong>Sem. ${r.w}</strong>
-      <div><div class="bar"><i style="width:${(r.km/maxKm*100).toFixed(0)}%"></i></div>
-      <div style="font-size:12px;color:var(--mute);margin-top:5px">${r.km.toFixed(1)} / ${r.planned.toFixed(1).replace(/\.0$/,"")} km · ${r.d}/${r.tot} séances</div></div>
-      <span style="text-align:right;font-size:13px;color:var(--mute)">${Math.round(r.d/r.tot*100)}%</span></div>`).join("")+`</div>`;
 }
-
-function openDlg(s){
-  const a=act(s), an=analyze(s);
-  const dlg=document.getElementById("dlg"), b=document.getElementById("dlgBody");
-  const renfo = s.k==="RENFO";
-  b.innerHTML=`
-    <span class="badge">${s.k}</span>
-    <h2>${s.n}</h2>
-    <div class="pmeta">${fmt(s.d)}${s.h?" · "+s.h:""} · semaine ${s.w}</div>
-    <div class="box"><b>Contenu prévu</b>${s.c}</div>
-    ${renfo?`<div class="box"><b>Circuit — 24 exercices</b><ol class="exlist">${RENFO_A.map(x=>`<li>${x}</li>`).join("")}</ol><div style="margin-top:8px;color:var(--mute);font-size:12px">Récupération 15 s entre chaque exercice · 29 min 40 de travail</div></div>`:""}
-    <div class="gr">
-      <div><span>Prévu</span><strong>${s.dur?s.dur+" min":"—"}</strong></div>
-      <div><span>Distance</span><strong>${s.km?s.km+" km":"—"}</strong></div>
-      <div><span>Allure</span><strong style="font-size:15px">${s.p||"—"}</strong></div>
-      <div><span>Statut</span><strong style="font-size:15px">${a.done?"Fait":"À faire"}</strong></div>
-    </div>
-    ${an?`<div class="verdict ${an.lvl==="ok"?"":an.lvl}">${an.lines.map(l=>"· "+l).join("<br>")}</div>`:""}
-    <div class="f">
-      <input id="f_dur" type="number" placeholder="Durée réelle (min)" value="${a.dur||""}"/>
-      <input id="f_km" type="number" step="0.1" placeholder="Distance (km)" value="${a.km||""}"/>
-      <input id="f_rpe" type="number" min="1" max="10" placeholder="RPE /10" value="${a.rpe||""}"/>
-      <input id="f_fc" type="number" placeholder="FC moy. (bpm)" value="${a.fc||""}"/>
-    </div>
-    <textarea id="f_note" placeholder="Sensations, météo, matériel…">${a.note||""}</textarea>
-    <button class="btn" id="b_save">${a.done?"Mettre à jour":"Marquer comme faite"}</button>
-    <button class="btn ghost" id="b_close">Fermer</button>`;
-  dlg.showModal();
-  document.getElementById("b_close").onclick=()=>dlg.close();
-  document.getElementById("b_save").onclick=()=>{
-    db[s.id]={done:true,dur:+document.getElementById("f_dur").value||0,km:+document.getElementById("f_km").value||0,
-      rpe:+document.getElementById("f_rpe").value||0,fc:+document.getElementById("f_fc").value||0,note:document.getElementById("f_note").value};
-    save();dlg.close();render();
-  };
+function renderProg(){
+  const tb=document.getElementById("ptab");tb.innerHTML="";
+  for(let w=1;w<=10;w++){
+    const wd=D.filter(r=>r[0]===w&&r[5]!=="REPOS");
+    const plan=wd.reduce((s,r)=>s+r[9],0),don=wd.filter(r=>LOG[r[2]]?.statut==="fait");
+    const km=don.reduce((s,r)=>s+(LOG[r[2]].km||r[9]),0),p=plan?Math.min(1,km/plan):0;
+    tb.insertAdjacentHTML("beforeend",`<tr><td><b>S${w}</b> · ${WN[w]}</td><td>${don.length}/${wd.length}</td><td>${km.toFixed(1).replace(".",",")} / ${plan.toFixed(1).replace(".",",")}</td><td><div class="bar ${p>=1?"full":""}" style="width:${Math.max(120,p*160)}px"><div style="width:${p*100}%"></div></div></td><td style="color:var(--mut);font-size:12px">${WN[w].includes("pic")?"⚠️ pic de charge":WDU(w)}</td></tr>`);
+  }
 }
-render();
+function WDU(w){return{1:"rampe douce",4:"allégé (course)",5:"décharge −30 %",9:"affûtage",10:"semaine de course"}[w]||"progression"}
+function openModal(r){
+  const[T,,date,time,type,name,desc,pace,dur,kms]=r,e=LOG[date]||{};
+  sheetDate=date;rpeSel=e.rpe||null;
+  let cir="";
+  if(type==="RENFO"){cir=`<div class="block circ"><h4>Circuit (1 min/ex)</h4>`;
+    for(const[s,l]of Object.entries(CIRCUIT)){cir+=`<p>${s}</p><ul>${l.map(x=>`<li>${x}<em>1:00</em></li>`).join("")}</ul>`}
+    cir+="</div>";}
+  document.getElementById("modal").innerHTML=`
+  <div class="s-type" style="color:${TC[type]}">${TYPES[type]} · Semaine ${T} · ${fmt(date)}${time?" · "+time:""}</div>
+  <h2>${name}</h2><div class="s-meta">${dur?dur+" min":"—"}${kms?" · "+kms+" km":""}</div>
+  <div class="block"><h4>Contenu</h4><p>${desc}</p></div>
+  ${pace&&pace!=="—"?`<div class="block"><h4>Allure & FC cibles</h4><div class="chips">${pace.split("·").map(x=>`<span class="chip">${x.trim()}</span>`).join("")}</div></div>`:""}
+  ${cir}
+  <div class="block"><h4>Ressenti (RPE /10)</h4><div class="rpe">${Array.from({length:10},(_,i)=>`<button onclick="pick(${i+1})" class="${rpeSel===i+1?"on":""}">${i+1}</button>`).join("")}</div>
+  <input class="din" id="pain" placeholder="Douleurs / remarque (optionnel)" value="${e.douleurs||""}"></div>
+  <div class="btnrow">
+    <button class="btn ${e.statut==="fait"?"danger":""}" onclick="toggleDone('${date}')">${e.statut==="fait"?"Annuler la séance":"Marquer faite"}</button>
+    <button class="btn ghost" onclick="closeModal()">Fermer</button>
+  </div>`;
+  document.getElementById("ov").classList.add("open");
+}
+function pick(n){rpeSel=n;document.querySelectorAll(".rpe button").forEach((b,i)=>b.classList.toggle("on",i+1===n))}
+function toggleDone(d){
+  const r=D.find(x=>x[2]===d);
+  if(LOG[d]?.statut==="fait"){delete LOG[d]}else{
+    LOG[d]={statut:"fait",type:r[5],seance_prevue:r[6],rpe:rpeSel,douleurs:document.getElementById("pain").value.trim()||null,duree_min:r[8],km:r[9],ts:new Date().toISOString()}
+  }
+  save();closeModal();render();
+}
+function closeModal(){document.getElementById("ov").classList.remove("open")}
+function go(v){
+  document.getElementById("view-week").classList.toggle("hidden",v!=="week");
+  document.getElementById("view-prog").classList.toggle("hidden",v!=="prog");
+  if(v==="prog")renderProg();else renderWeek();
+  renderNav();
+}
+function doExport(){
+  const entries=Object.entries(LOG).map(([date,v])=>({date,...v}));
+  const blob=new Blob([JSON.stringify({version:1,entries},null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="seances_log.json";a.click();
+}
+function doImport(ev){const f=ev.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result);(j.entries||[]).forEach(e=>{LOG[e.date]=e});save();render()}catch{alert("Fichier invalide")}};rd.readAsText(f)}
+(function init(){
+  const t=iso(new Date());const w=D.find(r=>r[2]>=t);curW=w?Math.min(10,w[0]):10;
+  const race=(new Date("2027-03-07")-new Date())/864e5;
+  document.getElementById("acount").textContent=race>0?"J-"+Math.ceil(race)+" · 7 mars 2027":"🏁 7 mars 2027";
+  render();
+})();
+function render(){renderNav();renderWeek()}
 </script>
 </body>
 </html>
-
