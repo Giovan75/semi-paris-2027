@@ -1,1 +1,500 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//semi-paris-2027//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Semi Paris 2027
+X-WR-TIMEZONE:Europe/Paris
+BEGIN:VTIMEZONE
+TZID:Europe/Paris
+BEGIN:STANDARD
+DTSTART:19701025T030000
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:19700329T020000
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:sp27-w1-lun-repos@semi-paris
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:REPOS — Semaine 1 démarrage (3 jours de course)
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w1-mar-vma@semi-paris
+DTSTART;TZID=Europe/Paris:20261229T090000
+DTEND;TZID=Europe/Paris:20261229T093000
+SUMMARY:S1 · VMA — 16×30/30
+DESCRIPTION:Éch. 12 min progressif · 16×(30 s à 4:05-4:12 / 30 s footing) · Retour 5 min · FC 178-190
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w1-mer-renfo@semi-paris
+DTSTART;TZID=Europe/Paris:20261230T090000
+DTEND;TZID=Europe/Paris:20261230T093000
+SUMMARY:S1 · RENFO — Circuit 24 ex. récup 15 s
+DESCRIPTION:Gainage 6 · Abdos 6 · Ponts 6 · Hanches 6 — 1 min/ex · 15 s de récup
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w1-jeu-seuil@semi-paris
+DTSTART;TZID=Europe/Paris:20261231T090000
+DTEND;TZID=Europe/Paris:20261231T093200
+SUMMARY:S1 · SEUIL — 15 min continu
+DESCRIPTION:Éch. 12 min · 15 min à 4:30-4:36 · Retour 5 min · FC 168-176
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w1-ven-piscine@semi-paris
+DTSTART;TZID=Europe/Paris:20270101T123000
+DTEND;TZID=Europe/Paris:20270101T130000
+SUMMARY:S1 · PISCINE — Récup active 30 min
+DESCRIPTION:Nage souple 60-70 % · pas de séries rapides
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w1-sam-repos@semi-paris
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:REPOS — samedi
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w1-dim-sl@semi-paris
+DTSTART;TZID=Europe/Paris:20270103T090000
+DTEND;TZID=Europe/Paris:20270103T095800
+SUMMARY:S1 · SORTIE LONGUE — 11 km
+DESCRIPTION:Endurance · fin 5 min à 4:50 · FC 140-155
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w2-lun-repos@semi-paris
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:REPOS — pas de séance
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w2-mar-vma@semi-paris
+DTSTART;TZID=Europe/Paris:20270105T090000
+DTEND;TZID=Europe/Paris:20270105T093400
+SUMMARY:S2 · VMA — 20×30/30
+DESCRIPTION:Éch. 12 min · 20×(30 s à 4:05-4:12 / 30 s footing) · Retour 5 min · FC 178-190
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w2-mer-renfo@semi-paris
+DTSTART;TZID=Europe/Paris:20270106T090000
+DTEND;TZID=Europe/Paris:20270106T093000
+SUMMARY:S2 · RENFO — Circuit 24 ex. récup 15 s
+DESCRIPTION:Gainage 6 · Abdos 6 · Ponts 6 · Hanches 6 — 1 min/ex · 15 s de récup
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w2-jeu-seuil@semi-paris
+DTSTART;TZID=Europe/Paris:20270107T090000
+DTEND;TZID=Europe/Paris:20270107T093600
+SUMMARY:S2 · SEUIL — 2×10 min
+DESCRIPTION:Éch. 12 min · 2×10 min à 4:30-4:36 (récup 2 min footing) · Retour 5 min · FC 168-176
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w2-ven-piscine@semi-paris
+DTSTART;TZID=Europe/Paris:20270108T123000
+DTEND;TZID=Europe/Paris:20270108T130000
+SUMMARY:S2 · PISCINE — Récup active 30 min
+DESCRIPTION:Nage souple 60-70 % · pas de séries rapides
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w2-sam-repos@semi-paris
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:REPOS — samedi
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w2-dim-sl@semi-paris
+DTSTART;TZID=Europe/Paris:20270110T090000
+DTEND;TZID=Europe/Paris:20270110T100300
+SUMMARY:S2 · SORTIE LONGUE — 12 km
+DESCRIPTION:Endurance · fin 5 min à 4:50 · FC 140-155
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w3-lun-ef@semi-paris
+DTSTART;TZID=Europe/Paris:20270111T090000
+DTEND;TZID=Europe/Paris:20270111T093200
+SUMMARY:S3 · EF — 32 min
+DESCRIPTION:Allure conversationnelle — 4e jour de course ajouté cette semaine · FC 130-148
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w3-mar-vma@semi-paris
+DTSTART;TZID=Europe/Paris:20270112T090000
+DTEND;TZID=Europe/Paris:20270112T093000
+SUMMARY:S3 · VMA — 6×60/60
+DESCRIPTION:Éch. 12 min · 6×(60 s à 4:05-4:12 / 60 s footing) · Retour 5 min · FC 178-190
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w3-mer-renfo@semi-paris
+DTSTART;TZID=Europe/Paris:20270113T090000
+DTEND;TZID=Europe/Paris:20270113T092700
+SUMMARY:S3 · RENFO — Circuit 24 ex. récup 12 s
+DESCRIPTION:Gainage 6 · Abdos 6 · Ponts 6 · Hanches 6 — 1 min/ex · 12 s de récup
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w3-jeu-seuil@semi-paris
+DTSTART;TZID=Europe/Paris:20270114T090000
+DTEND;TZID=Europe/Paris:20270114T094300
+SUMMARY:S3 · SEUIL — 2×12 min
+DESCRIPTION:Éch. 12 min · 2×12 min à 4:30-4:36 (récup 2 min footing) · Retour 5 min · FC 168-176
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w3-ven-piscine@semi-paris
+DTSTART;TZID=Europe/Paris:20270115T123000
+DTEND;TZID=Europe/Paris:20270115T130000
+SUMMARY:S3 · PISCINE — Récup active 30 min
+DESCRIPTION:Nage souple 60-70 % · pas de séries rapides
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w3-sam-repos@semi-paris
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:REPOS — samedi
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w3-dim-sl@semi-paris
+DTSTART;TZID=Europe/Paris:20270117T090000
+DTEND;TZID=Europe/Paris:20270117T100800
+SUMMARY:S3 · SORTIE LONGUE — 13 km
+DESCRIPTION:Endurance · fin 5 min à 4:50 · FC 140-155
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w4-lun-ef@semi-paris
+DTSTART;TZID=Europe/Paris:20270118T090000
+DTEND;TZID=Europe/Paris:20270118T093000
+SUMMARY:S4 · EF — 30 min (allégé)
+DESCRIPTION:Semaine de course · volume réduit · FC 130-148
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w4-mar-vma@semi-paris
+DTSTART;TZID=Europe/Paris:20270119T090000
+DTEND;TZID=Europe/Paris:20270119T092800
+SUMMARY:S4 · VMA — 6×60/60 léger
+DESCRIPTION:Éch. 12 min · 6×(60 s à 4:05-4:12 / 60 s footing) · Retour 5 min · FC 178-190
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w4-mer-renfo@semi-paris
+DTSTART;TZID=Europe/Paris:20270120T090000
+DTEND;TZID=Europe/Paris:20270120T091400
+SUMMARY:S4 · RENFO — Demi-circuit tronc 12 ex.
+DESCRIPTION:Gainage 6 + Abdos 6 — 1 min/ex · 15 s de récup
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w4-jeu-seuil@semi-paris
+DTSTART;TZID=Europe/Paris:20270121T090000
+DTEND;TZID=Europe/Paris:20270121T093300
+SUMMARY:S4 · SEUIL — 2×8 min
+DESCRIPTION:Éch. 12 min · 2×8 min à 4:30-4:36 (récup 2 min footing) · Retour 5 min · FC 168-176
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w4-ven-piscine@semi-paris
+DTSTART;TZID=Europe/Paris:20270122T123000
+DTEND;TZID=Europe/Paris:20270122T125500
+SUMMARY:S4 · PISCINE — Récup active 25 min
+DESCRIPTION:Nage très souple · jambes fraîches pour dimanche
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w4-sam-repos@semi-paris
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:REPOS — veille de course
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w4-dim-course@semi-paris
+DTSTART;TZID=Europe/Paris:20270124T080000
+DTEND;TZID=Europe/Paris:20270124T084700
+SUMMARY:🏃 COURSE — 10 km de Montmartre (D+ 153 m)
+DESCRIPTION:Éch. 10 min + 2-3 lignes droites · Départ prudent sur 2 km · Cible GAP 4:20-4:25 · Chrono de décision objectif A/B/C
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w5-lun-repos@semi-paris
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:REPOS — décharge après la course
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w5-mar-vma@semi-paris
+DTSTART;TZID=Europe/Paris:20270126T090000
+DTEND;TZID=Europe/Paris:20270126T092500
+SUMMARY:S5 · VMA — 4×60/60 léger
+DESCRIPTION:Éch. 12 min · 4×(60 s à 4:05-4:12 / 60 s footing) · Retour 5 min · FC 178-186
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w5-mer-renfo@semi-paris
+DTSTART;TZID=Europe/Paris:20270127T090000
+DTEND;TZID=Europe/Paris:20270127T091400
+SUMMARY:S5 · RENFO — Demi-circuit tronc 12 ex.
+DESCRIPTION:Gainage 6 + Abdos 6 — 1 min/ex · 15 s de récup
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w5-jeu-seuil@semi-paris
+DTSTART;TZID=Europe/Paris:20270128T090000
+DTEND;TZID=Europe/Paris:20270128T093700
+SUMMARY:S5 · SEUIL — 2×9 min
+DESCRIPTION:Éch. 12 min · 2×9 min à 4:30-4:36 (récup 2 min footing) · Retour 5 min · FC 168-176
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w5-ven-piscine@semi-paris
+DTSTART;TZID=Europe/Paris:20270129T123000
+DTEND;TZID=Europe/Paris:20270129T125500
+SUMMARY:S5 · PISCINE — Récup active 25 min
+DESCRIPTION:Nage souple 60-70 %
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w5-sam-repos@semi-paris
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:REPOS — samedi
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w5-dim-sl@semi-paris
+DTSTART;TZID=Europe/Paris:20270131T090000
+DTEND;TZID=Europe/Paris:20270131T095200
+SUMMARY:S5 · SORTIE LONGUE — 10 km (aucune accélération)
+DESCRIPTION:Endurance pure après la décharge · FC 140-155
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w6-lun-ef@semi-paris
+DTSTART;TZID=Europe/Paris:20270201T090000
+DTEND;TZID=Europe/Paris:20270201T093000
+SUMMARY:S6 · EF — 30 min
+DESCRIPTION:Reprise du volume · FC 130-148
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w6-mar-vma@semi-paris
+DTSTART;TZID=Europe/Paris:20270202T090000
+DTEND;TZID=Europe/Paris:20270202T093300
+SUMMARY:S6 · VMA — 8×60/60
+DESCRIPTION:Éch. 12 min · 8×(60 s à 4:05-4:12 / 60 s footing) · Retour 5 min · FC 178-190
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w6-mer-renfo@semi-paris
+DTSTART;TZID=Europe/Paris:20270203T090000
+DTEND;TZID=Europe/Paris:20270203T092500
+SUMMARY:S6 · RENFO — Circuit 24 ex. récup 10 s
+DESCRIPTION:Gainage 6 · Abdos 6 · Ponts 6 · Hanches 6 — 1 min/ex · 10 s de récup
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w6-jeu-seuil@semi-paris
+DTSTART;TZID=Europe/Paris:20270204T090000
+DTEND;TZID=Europe/Paris:20270204T094800
+SUMMARY:S6 · SEUIL — 3×9 min
+DESCRIPTION:Éch. 12 min · 3×9 min à 4:30-4:36 (récup 2 min footing) · Retour 5 min · FC 168-176
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w6-ven-piscine@semi-paris
+DTSTART;TZID=Europe/Paris:20270205T123000
+DTEND;TZID=Europe/Paris:20270205T130500
+SUMMARY:S6 · PISCINE — Récup active 35 min
+DESCRIPTION:Nage souple + éducatifs
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w6-sam-repos@semi-paris
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:REPOS — samedi
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w6-dim-sl@semi-paris
+DTSTART;TZID=Europe/Paris:20270207T090000
+DTEND;TZID=Europe/Paris:20270207T100800
+SUMMARY:S6 · SORTIE LONGUE — 13 km
+DESCRIPTION:Endurance · fin 6 min à 4:45 · FC 140-155
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w7-lun-ef@semi-paris
+DTSTART;TZID=Europe/Paris:20270208T090000
+DTEND;TZID=Europe/Paris:20270208T093000
+SUMMARY:S7 · EF — 30 min + lignes droites
+DESCRIPTION:30 min EF + 4×20 s en côte légère · FC 130-148
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w7-mar-vma@semi-paris
+DTSTART;TZID=Europe/Paris:20270209T090000
+DTEND;TZID=Europe/Paris:20270209T094700
+SUMMARY:S7 · VMA — 10×90/90
+DESCRIPTION:Éch. 12 min · 10×(90 s à 4:05-4:12 / 90 s footing) · Retour 5 min · FC 178-190
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w7-mer-renfo@semi-paris
+DTSTART;TZID=Europe/Paris:20270210T090000
+DTEND;TZID=Europe/Paris:20270210T092500
+SUMMARY:S7 · RENFO — Circuit 24 ex. récup 10 s
+DESCRIPTION:Gainage 6 · Abdos 6 · Ponts 6 · Hanches 6 — 1 min/ex · 10 s de récup
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w7-jeu-seuil@semi-paris
+DTSTART;TZID=Europe/Paris:20270211T090000
+DTEND;TZID=Europe/Paris:20270211T095100
+SUMMARY:S7 · SEUIL — 3×10 min
+DESCRIPTION:Éch. 12 min · 3×10 min à 4:30-4:36 (récup 2 min footing) · Retour 5 min · FC 168-176
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w7-ven-piscine@semi-paris
+DTSTART;TZID=Europe/Paris:20270212T123000
+DTEND;TZID=Europe/Paris:20270212T130500
+SUMMARY:S7 · PISCINE — Récup active 35 min
+DESCRIPTION:Nage souple + éducatifs
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w7-sam-repos@semi-paris
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:REPOS — samedi
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w7-dim-sl@semi-paris
+DTSTART;TZID=Europe/Paris:20270214T090000
+DTEND;TZID=Europe/Paris:20270214T101200
+SUMMARY:S7 · SORTIE LONGUE — 14 km
+DESCRIPTION:Endurance · 3 km à 4:30 en fin de séance · FC 140-155
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w8-lun-ef@semi-paris
+DTSTART;TZID=Europe/Paris:20270215T090000
+DTEND;TZID=Europe/Paris:20270215T093000
+SUMMARY:S8 · EF — 30 min
+DESCRIPTION:Semaine la plus chargée du plan · FC 130-148
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w8-mar-vma@semi-paris
+DTSTART;TZID=Europe/Paris:20270216T090000
+DTEND;TZID=Europe/Paris:20270216T095300
+SUMMARY:S8 · VMA — 12×90/90
+DESCRIPTION:Éch. 12 min · 12×(90 s à 4:05-4:12 / 90 s footing) · Retour 5 min · FC 178-190
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w8-mer-renfo@semi-paris
+DTSTART;TZID=Europe/Paris:20270217T090000
+DTEND;TZID=Europe/Paris:20270217T092500
+SUMMARY:S8 · RENFO — Circuit 24 ex. récup 10 s
+DESCRIPTION:Gainage 6 · Abdos 6 · Ponts 6 · Hanches 6 — 1 min/ex · 10 s de récup
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w8-jeu-seuil@semi-paris
+DTSTART;TZID=Europe/Paris:20270218T090000
+DTEND;TZID=Europe/Paris:20270218T095700
+SUMMARY:S8 · SEUIL — 3×12 min
+DESCRIPTION:Éch. 12 min · 3×12 min à 4:30-4:36 (récup 2 min footing) · Retour 5 min · FC 168-176
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w8-ven-piscine@semi-paris
+DTSTART;TZID=Europe/Paris:20270219T123000
+DTEND;TZID=Europe/Paris:20270219T130500
+SUMMARY:S8 · PISCINE — Récup active 35 min
+DESCRIPTION:Nage souple · priorité aux jambes
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w8-sam-repos@semi-paris
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:REPOS — samedi
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w8-dim-sl@semi-paris
+DTSTART;TZID=Europe/Paris:20270221T090000
+DTEND;TZID=Europe/Paris:20270221T101800
+SUMMARY:S8 · SORTIE LONGUE — 15 km
+DESCRIPTION:Endurance · 4 km à 4:25 en fin de séance (répétition course) · FC 140-155
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w9-lun-ef@semi-paris
+DTSTART;TZID=Europe/Paris:20270222T090000
+DTEND;TZID=Europe/Paris:20270222T093000
+SUMMARY:S9 · EF — 30 min (affûtage)
+DESCRIPTION:Volume −27 % · FC 130-148
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w9-mar-vma@semi-paris
+DTSTART;TZID=Europe/Paris:20270223T090000
+DTEND;TZID=Europe/Paris:20270223T093300
+SUMMARY:S9 · VMA — 8×60/60
+DESCRIPTION:Intensité maintenue · volume réduit · FC 178-190
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w9-mer-renfo@semi-paris
+DTSTART;TZID=Europe/Paris:20270224T090000
+DTEND;TZID=Europe/Paris:20270224T091400
+SUMMARY:S9 · RENFO — Demi-circuit hanches 12 ex.
+DESCRIPTION:Ponts 6 + Hanches 6 — 1 min/ex · 15 s de récup
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w9-jeu-seuil@semi-paris
+DTSTART;TZID=Europe/Paris:20270225T090000
+DTEND;TZID=Europe/Paris:20270225T093600
+SUMMARY:S9 · SEUIL — 2×10 min
+DESCRIPTION:Éch. 12 min · 2×10 min à 4:30-4:36 (récup 2 min) · Retour 5 min · FC 168-176
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w9-ven-piscine@semi-paris
+DTSTART;TZID=Europe/Paris:20270226T123000
+DTEND;TZID=Europe/Paris:20270226T125500
+SUMMARY:S9 · PISCINE — Récup active 25 min
+DESCRIPTION:Nage souple 60-70 %
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w9-sam-repos@semi-paris
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:REPOS — samedi
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w9-dim-sl@semi-paris
+DTSTART;TZID=Europe/Paris:20270228T090000
+DTEND;TZID=Europe/Paris:20270228T100300
+SUMMARY:S9 · SORTIE LONGUE — 12 km
+DESCRIPTION:Endurance · fin 4 min à 4:22 (allure objectif) · FC 140-155
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w10-lun-repos@semi-paris
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:REPOS — semaine de course
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w10-mar-vma@semi-paris
+DTSTART;TZID=Europe/Paris:20270302T090000
+DTEND;TZID=Europe/Paris:20270302T092500
+SUMMARY:S10 · VMA — 6×30/30 (dernier travail de vitesse)
+DESCRIPTION:Très court · FC 178-188
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w10-mer-renfo@semi-paris
+DTSTART;TZID=Europe/Paris:20270303T090000
+DTEND;TZID=Europe/Paris:20270303T091200
+SUMMARY:S10 · RENFO — Demi-circuit tronc 12 ex.
+DESCRIPTION:Gainage 6 + Abdos 6 — 1 min/ex · 15 s de récup
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w10-jeu-seuil@semi-paris
+DTSTART;TZID=Europe/Paris:20270304T090000
+DTEND;TZID=Europe/Paris:20270304T092900
+SUMMARY:S10 · SEUIL — 2×5 min (dernier qualitatif)
+DESCRIPTION:Dernier qualitatif — 72 h avant la course · FC 168-176
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w10-ven-piscine@semi-paris
+DTSTART;TZID=Europe/Paris:20270305T123000
+DTEND;TZID=Europe/Paris:20270305T125000
+SUMMARY:S10 · PISCINE — Récup active 20 min
+DESCRIPTION:Nage très souple
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w10-sam-repos@semi-paris
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:REPOS — veille de course
+END:VEVENT
+BEGIN:VEVENT
+UID:sp27-w10-dim-course@semi-paris
+DTSTART;TZID=Europe/Paris:20270307T080000
+DTEND;TZID=Europe/Paris:20270307T093200
+SUMMARY:🏁 COURSE — Semi marathon de Paris
+DESCRIPTION:Objectif B 1h32-1h34 · 2 premiers km à 4:28 puis 4:21-4:24 · FC 170-176 · Heure de départ à confirmer par l'organisation
+END:VEVENT
+END:VCALENDAR
 
