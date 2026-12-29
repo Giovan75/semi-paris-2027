@@ -1,1 +1,30 @@
-
+{
+    "_commentaire": "Mémoire du plan. Moi (Lumo) je lis/écris ce fichier après chaque séance. Toi tu ne le touches que si tu corriges à la main. 'fait' = séance validée.",
+    "athlete": {
+      "nom": "Semi Paris 2027",
+      "date_course": "2027-03-07",
+      "heure_depart": "08:00 (à confirmer)",
+      "objectif_A": "1:29:00",
+      "objectif_B": "1:32:00-1:33:00",
+      "objectif_C": "1:35:00",
+      "objectif_actif": "B"
+    },
+    "references": {
+      "fc_max": 196,
+      "fc_seuil": 170,
+      "vdot_initial": 47,
+      "semi_pb": "1:36:04 (11.10.2026)",
+      "allure_pb": "4:33/km",
+      "5km_reference": "21:13",
+      "10km_montmartre": null,
+      "notes_strava": "Zones Strava décalées : seuil réel 4:30-4:33, pas 4:01-4:18"
+    },
+    "semaine_en_cours": 1,
+    "seances": {
+      "2026-12-29": { "statut": "prevu" },
+      "2026-12-30": { "statut": "prevu" },
+      "2026-12-31": { "statut": "prevu" },
+      "2027-01-01": { "statut": "prevu" },
+      "2027-01-03": { "statut": "prevu" }
+    }
+  }
