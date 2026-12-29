@@ -2,6 +2,8 @@ name: withings-sync
 on:
   schedule: [{cron: "0 19 * * *"}]
   workflow_dispatch:
+  push:
+    paths: ["data/signals.json"]
 jobs:
   sync:
     runs-on: ubuntu-latest
