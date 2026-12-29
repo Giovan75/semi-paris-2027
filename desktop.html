@@ -41,7 +41,6 @@ main{flex:1;padding:28px 34px;max-width:1150px}
 .card p{font-size:12px;color:var(--mut);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card .foot{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap}
 .pill{font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid var(--card-b);color:var(--txt)}
-.sect{margin:30px 0 12px;font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.7px}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th{text-align:left;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.6px;padding:9px 10px;border-bottom:1px solid var(--card-b)}
 td{padding:10px;border-bottom:1px solid rgba(255,255,255,.05)}
@@ -73,7 +72,6 @@ input.din{width:100%;background:rgba(255,255,255,.07);border:1px solid var(--car
 .btn.ghost{background:var(--card);border:1px solid var(--card-b);color:var(--txt)}
 .btn.danger{background:rgba(255,107,107,.15);border:1px solid rgba(255,107,107,.4);color:var(--vma)}
 .topbtn{background:var(--card);border:1px solid var(--card-b);color:var(--txt);border-radius:11px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer}
-.topbtn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
 </style>
 </head>
 <body>
@@ -188,9 +186,9 @@ const D=[
 const CIRCUIT={Gainage:["Planche classique (frontale)","Planche latérale gauche","Planche latérale droite","Planche inversée sur avant-bras","Planche lat. avec plongées — gauche","Planche lat. avec plongées — droite"],Abdos:["Jambes levées — touches de sol côté à côté","Coupes de pied vélo (bicycles)","Crunchs rameur — deux jambes","Crunchs rameur — une jambe","Crunchs croisés bras/jambe opposés","Hollow hold — bras et jambes levés"],Ponts:["Pont fessier classique","Pont sur une jambe — gauche","Pont sur une jambe — droite","Battements de jambes en position crunch","Descentes de jambes tendues jusqu'à l'angle droit","Cercles de jambes en forme de U"],Hanches:["Couché côté gauche — montées de genou explosives","Couché côté g. — jambe tendue montées/descentes","Couché côté g. — maintien statique jambe tendue","Couché côté droit — clams (montées de genou)","Couché côté d. — jambe tendue montées/descentes","Couché côté d. — maintien statique jambe tendue"]};
 let LOG=JSON.parse(localStorage.getItem("sp27-log")||"{}");
 let curW=1,rpeSel=null,sheetDate=null;
-const JD=["lun","mar","mer","jeu","ven","sam","dim"],MN=["janv.","févr.","mars","avr."];
+const JD=["lun","mar","mer","jeu","ven","sam","dim"],MN=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
 function iso(d){return d.toISOString().slice(0,10)}
-function fmt(d){const x=new Date(d+"T12:00:00");return JD[(x.getDay()+6)%7]+" "+x.getDate()+" "+MN[x.getMonth()-1]}
+function fmt(d){const x=new Date(d+"T12:00:00");return JD[(x.getDay()+6)%7]+" "+x.getDate()+" "+MN[x.getMonth()]}
 function save(){localStorage.setItem("sp27-log",JSON.stringify(LOG))}
 function trainings(){return D.filter(r=>r[5]!=="REPOS")}
 function renderNav(){
@@ -212,7 +210,7 @@ function renderWeek(){
   document.getElementById("st-done").textContent=dn.length+"/"+tr.length;
   let km=0;dn.forEach(r=>km+=LOG[r[2]].km||r[9]);
   document.getElementById("st-km").textContent=km.toFixed(1).replace(".",",");
-  document.getElementById("st-seuil").textContent=wd.filter(r=>r[5]==="SEUIL"&&LOG[r[2]]?.statut==="fait").reduce((s,r)=>s+(LOG[r[2]].km||r[9]),0).toFixed(1).replace(".",",");
+  document.getElementById("st-seuil").textContent=wd.filter(r=>r[5]==="SEUIL"&&LOG[r[2]]?.statut==="fait").reduce((s,r)=>s+(LOG[r[2]].duree_min||r[8]),0).toFixed(1).replace(".",",");
   const g=document.getElementById("grid"),t=iso(new Date());g.innerHTML="";
   wd.forEach(r=>{
     const[T,,date,time,type,name,desc,pace,dur,kms]=r,f=LOG[date]?.statut==="fait";
