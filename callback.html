@@ -1,1 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Callback Withings — semi-paris-2027</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "SF Pro Text", Helvetica, sans-serif;
+    background: #0d0d14; color: #e8e6f0;
+    min-height: 100vh; display: flex; justify-content: center;
+    padding: 32px 20px;
+  }
+  main { width: 100%; max-width: 560px; }
+  h1 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+  .sub { color: #8a86a0; font-size: 14px; margin-bottom: 24px; }
+  .card {
+    background: #17161f; border: 1px solid #2a2838;
+    border-radius: 16px; padding: 20px; margin-bottom: 16px;
+  }
+  .card h2 { font-size: 14px; font-weight: 600; color: #b7b3c9; margin-bottom: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 15px; word-break: break-all;
+    background: #0d0d14; border: 1px solid #2a2838;
+    border-radius: 10px; padding: 12px; margin-bottom: 12px;
+  }
+  .btn {
+    display: block; width: 100%; padding: 14px;
+    border: none; border-radius: 12px;
+    background: #6d4aff; color: #fff;
+    font-size: 16px; font-weight: 600;
+    cursor: pointer; margin-bottom: 10px;
+  }
+  .btn:active { opacity: .8; }
+  .btn.secondary { background: #2a2838; color: #e8e6f0; }
+  input {
+    width: 100%; padding: 12px; margin-bottom: 10px;
+    background: #0d0d14; border: 1px solid #2a2838;
+    border-radius: 10px; color: #e8e6f0; font-size: 15px;
+  }
+  .curl {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px; word-break: break-all; line-height: 1.5;
+    background: #0d0d14; border: 1px solid #2a2838;
+    border-radius: 10px; padding: 12px; margin-bottom: 12px;
+    white-space: pre-wrap; color: #9ee493;
+  }
+  .hint { color: #8a86a0; font-size: 13px; line-height: 1.5; }
+  .ok { color: #58d68d; }
+  .err { color: #ff6b6b; font-size: 16px; font-weight: 600; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Exchange du code Withings</h1>
+  <p class="sub">Cette page ne stocke rien : ni le code, ni le secret ne quittent ton navigateur.</p>
+
+  <div id="errorBox" class="card hidden">
+    <h2>Erreur renvoyée par Withings</h2>
+    <p class="err" id="errorText"></p>
+    <p class="hint" style="margin-top:10px">Refais l'autorisation depuis l'URL authorize2.</p>
+  </div>
+
+  <div id="codeBox" class="card hidden">
+    <h2>Code d'autorisation</h2>
+    <div class="code" id="codeText"></div>
+    <button class="btn" id="copyCode">Copier le code</button>
+    <p class="hint">⏱ Ce code expire <strong>5 minutes</strong> après son émission. Enchaîne tout de suite l'étape 2.</p>
+  </div>
+
+  <div id="cmdBox" class="card hidden">
+    <h2>Commande curl prête à coller dans a-Shell</h2>
+    <input id="cid" type="password" placeholder="Client ID Withings" autocomplete="off">
+    <input id="csec" type="password" placeholder="Client Secret Withings" autocomplete="off">
+    <div class="curl" id="curlPreview">Remplis les deux champs pour générer la commande.</div>
+    <button class="btn" id="copyCmd">Copier la commande curl</button>
+    <p class="hint">Dans a-Shell : colle, vérifie que tout est sur une seule ligne, Entrée. Réponse attendue : <span class="ok">"status":0</span>.</p>
+  </div>
+</main>
+
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var code = p.get("code");
+  var err = p.get("error");
+
+  if (err) {
+    document.getElementById("errorBox").classList.remove("hidden");
+    document.getElementById("errorText").textContent = err;
+    return;
+  }
+  if (!code) {
+    document.getElementById("errorBox").classList.remove("hidden");
+    document.getElementById("errorText").textContent = "Aucun code dans l'URL";
+    return;
+  }
+
+  document.getElementById("codeBox").classList.remove("hidden");
+  document.getElementById("cmdBox").classList.remove("hidden");
+  document.getElementById("codeText").textContent = code;
+
+  var REDIRECT = "https://giovan75.github.io/semi-paris-2027/callback.html";
+
+  function buildCurl() {
+    var cid = document.getElementById("cid").value.trim();
+    var csec = document.getElementById("csec").value.trim();
+    if (!cid || !csec) return "Remplis les deux champs pour générer la commande.";
+    return 'curl -d "action=requesttoken&grant_type=authorization_code'
+      + '&client_id=' + cid
+      + '&client_secret=' + csec
+      + '&code=' + code
+      + '&redirect_uri=' + REDIRECT
+      + '" https://wbsapi.withings.net/v2/oauth2';
+  }
+
+  function refresh() {
+    document.getElementById("curlPreview").textContent = buildCurl();
+  }
+  ["cid", "csec"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", refresh);
+  });
+
+  function flash(btn, label) {
+    var t = btn.textContent;
+    btn.textContent = label;
+    setTimeout(function () { btn.textContent = t; }, 1600);
+  }
+
+  document.getElementById("copyCode").addEventListener("click", function () {
+    navigator.clipboard.writeText(code).then(function () {
+      flash(document.getElementById("copyCode"), "✓ Copié");
+    });
+  });
+
+  document.getElementById("copyCmd").addEventListener("click", function () {
+    var cmd = buildCurl();
+    if (cmd.indexOf("curl") !== 0) return;
+    navigator.clipboard.writeText(cmd).then(function () {
+      flash(document.getElementById("copyCmd"), "✓ Commande copiée");
+    });
+  });
+})();
+</script>
+</body>
+</html>
 
