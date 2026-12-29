@@ -21,21 +21,24 @@
     border-radius: 16px; padding: 20px; margin-bottom: 16px;
   }
   .card h2 { font-size: 14px; font-weight: 600; color: #b7b3c9; margin-bottom: 12px; text-transform: uppercase; letter-spacing: .06em; }
-  .code {
+  .code, .tok {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 15px; word-break: break-all;
+    font-size: 14px; word-break: break-all;
     background: #0d0d14; border: 1px solid #2a2838;
     border-radius: 10px; padding: 12px; margin-bottom: 12px;
   }
+  .tok { color: #9ee493; }
   .btn {
     display: block; width: 100%; padding: 14px;
     border: none; border-radius: 12px;
     background: #6d4aff; color: #fff;
     font-size: 16px; font-weight: 600;
-    cursor: pointer; margin-bottom: 10px;
+    cursor: pointer; margin-bottom: 10px; text-align: center;
   }
   .btn:active { opacity: .8; }
   .btn.secondary { background: #2a2838; color: #e8e6f0; }
+  .btn:disabled { opacity: .4; cursor: default; }
+  a.btn { text-decoration: none; }
   input {
     width: 100%; padding: 12px; margin-bottom: 10px;
     background: #0d0d14; border: 1px solid #2a2838;
@@ -50,101 +53,160 @@
   }
   .hint { color: #8a86a0; font-size: 13px; line-height: 1.5; }
   .ok { color: #58d68d; }
-  .err { color: #ff6b6b; font-size: 16px; font-weight: 600; }
+  .err { color: #ff6b6b; font-size: 15px; font-weight: 600; }
+  .warn { color: #ffb84d; }
   .hidden { display: none; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Exchange du code Withings</h1>
-  <p class="sub">Cette page ne stocke rien : ni le code, ni le secret ne quittent ton navigateur.</p>
+  <h1>Withings → semi-paris-2027</h1>
+  <p class="sub">Tout se passe dans ton navigateur : rien n'est stocké ni transmis ailleurs que chez Withings.</p>
 
+  <!-- Démarrage : pas de code dans l'URL -->
+  <div id="startBox" class="card hidden">
+    <h2>Étape 1 · Lancer l'autorisation</h2>
+    <input id="cidStart" type="text" placeholder="Client ID Withings" autocomplete="off">
+    <button class="btn" id="startAuth">Autoriser l'accès sur Withings</button>
+    <p class="hint">Ce bouton ouvre la page d'autorisation avec le bon redirect_uri : <span id="redirLabel"></span>. Le client ID est mémorisé localement (ce n'est pas une donnée secrète).</p>
+  </div>
+
+  <!-- Erreur OAuth -->
   <div id="errorBox" class="card hidden">
     <h2>Erreur renvoyée par Withings</h2>
     <p class="err" id="errorText"></p>
-    <p class="hint" style="margin-top:10px">Refais l'autorisation depuis l'URL authorize2.</p>
+    <p class="hint" style="margin-top:10px"><a href="#" id="retryLink" style="color:#6d4aff">Relancer l'autorisation</a></p>
   </div>
 
-  <div id="codeBox" class="card hidden">
-    <h2>Code d'autorisation</h2>
+  <!-- Code présent -->
+  <div id="exchangeBox" class="card hidden">
+    <h2>Étape 2 · Échanger le code</h2>
     <div class="code" id="codeText"></div>
-    <button class="btn" id="copyCode">Copier le code</button>
-    <p class="hint">⏱ Ce code expire <strong>5 minutes</strong> après son émission. Enchaîne tout de suite l'étape 2.</p>
+    <input id="cid" type="password" placeholder="Client ID" autocomplete="off">
+    <input id="csec" type="password" placeholder="Client Secret" autocomplete="off">
+    <button class="btn" id="doExchange">Obtenir le refresh_token</button>
+    <div class="curl hidden" id="curlFallback"></div>
+    <button class="btn secondary hidden" id="copyCmd">Copier la commande curl de secours</button>
+    <p class="hint" id="exchangeHint">Clique : la page envoie elle-même la requête à Withings. Si le bouton échoue, la commande curl de secours apparaît (à coller dans a-Shell immédiatement).</p>
   </div>
 
-  <div id="cmdBox" class="card hidden">
-    <h2>Commande curl prête à coller dans a-Shell</h2>
-    <input id="cid" type="password" placeholder="Client ID Withings" autocomplete="off">
-    <input id="csec" type="password" placeholder="Client Secret Withings" autocomplete="off">
-    <div class="curl" id="curlPreview">Remplis les deux champs pour générer la commande.</div>
-    <button class="btn" id="copyCmd">Copier la commande curl</button>
-    <p class="hint">Dans a-Shell : colle, vérifie que tout est sur une seule ligne, Entrée. Réponse attendue : <span class="ok">"status":0</span>.</p>
+  <!-- Succès -->
+  <div id="successBox" class="card hidden">
+    <h2>Étape 3 · Refresh_token obtenu</h2>
+    <div class="tok" id="rtText"></div>
+    <button class="btn" id="copyRt">Copier le refresh_token</button>
+    <p class="hint">Colle-le dans GitHub : <em>Settings → Secrets and variables → Actions → WITHINGS_REFRESH_TOKEN</em>, puis lance le workflow (<em>Run workflow</em>).<br><br><span class="warn">⚠ Ce token est à usage unique : le workflow en produira un nouveau et le réécrira tout seul dans les secrets.</span></p>
+    <button class="btn secondary" id="wipe">Effacer le secret de cette page</button>
   </div>
 </main>
 
 <script>
 (function () {
+  var REDIRECT = "https://giovan75.github.io/semi-paris-2027/callback.html";
+  var AUTHORIZE = "https://account.withings.com/oauth2_user/authorize2?response_type=code&scope=user.activity,user.metrics&state=ok&redirect_uri=" + encodeURIComponent(REDIRECT) + "&client_id=";
+
   var p = new URLSearchParams(location.search);
   var code = p.get("code");
   var err = p.get("error");
 
+  var savedCid = localStorage.getItem("withings_cid") || "";
+  var savedCsec = localStorage.getItem("withings_csec") || "";
+
+  var $ = function (id) { return document.getElementById(id); };
+  $("redirLabel").textContent = REDIRECT;
+
+  function authorizeUrl(cid) {
+    return AUTHORIZE + encodeURIComponent(cid.trim());
+  }
+
+  // --- Cas 1 : erreur OAuth ---
   if (err) {
-    document.getElementById("errorBox").classList.remove("hidden");
-    document.getElementById("errorText").textContent = err;
+    $("errorBox").classList.remove("hidden");
+    $("errorText").textContent = err;
+    $("retryLink").href = savedCid ? authorizeUrl(savedCid) : location.pathname;
     return;
   }
+
+  // --- Cas 2 : simple visite (point de départ) ---
   if (!code) {
-    document.getElementById("errorBox").classList.remove("hidden");
-    document.getElementById("errorText").textContent = "Aucun code dans l'URL";
+    $("startBox").classList.remove("hidden");
+    $("cidStart").value = savedCid;
+    var go = $("startAuth");
+    function upd() {
+      go.disabled = !$("cidStart").value.trim();
+      go.onclick = function () {
+        localStorage.setItem("withings_cid", $("cidStart").value.trim());
+        location.href = authorizeUrl($("cidStart").value);
+      };
+    }
+    upd();
+    $("cidStart").addEventListener("input", upd);
     return;
   }
 
-  document.getElementById("codeBox").classList.remove("hidden");
-  document.getElementById("cmdBox").classList.remove("hidden");
-  document.getElementById("codeText").textContent = code;
+  // --- Cas 3 : on revient avec un code ---
+  $("exchangeBox").classList.remove("hidden");
+  $("codeText").textContent = code;
+  $("cid").value = savedCid;
+  $("csec").value = savedCsec;
 
-  var REDIRECT = "https://giovan75.github.io/semi-paris-2027/callback.html";
-
-  function buildCurl() {
-    var cid = document.getElementById("cid").value.trim();
-    var csec = document.getElementById("csec").value.trim();
-    if (!cid || !csec) return "Remplis les deux champs pour générer la commande.";
-    return 'curl -d "action=requesttoken&grant_type=authorization_code'
-      + '&client_id=' + cid
-      + '&client_secret=' + csec
-      + '&code=' + code
-      + '&redirect_uri=' + REDIRECT
-      + '" https://wbsapi.withings.net/v2/oauth2';
+  function creds() {
+    var cid = $("cid").value.trim(), cs = $("csec").value.trim();
+    if (cid) localStorage.setItem("withings_cid", cid);
+    if (cs) localStorage.setItem("withings_csec", cs);
+    return { cid: cid, cs: cs };
   }
 
-  function refresh() {
-    document.getElementById("curlPreview").textContent = buildCurl();
-  }
-  ["cid", "csec"].forEach(function (id) {
-    document.getElementById(id).addEventListener("input", refresh);
-  });
-
-  function flash(btn, label) {
-    var t = btn.textContent;
-    btn.textContent = label;
-    setTimeout(function () { btn.textContent = t; }, 1600);
-  }
-
-  document.getElementById("copyCode").addEventListener("click", function () {
-    navigator.clipboard.writeText(code).then(function () {
-      flash(document.getElementById("copyCode"), "✓ Copié");
+  $("doExchange").addEventListener("click", function () {
+    var c = creds();
+    if (!c.cid || !c.cs || !code) { alert("Client ID et Client Secret requis."); return; }
+    var btn = $("doExchange");
+    btn.disabled = true; btn.textContent = "Échange en cours…";
+    fetch("https://wbsapi.withings.net/v2/oauth2", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: "action=requesttoken&grant_type=authorization_code&client_id=" + encodeURIComponent(c.cid)
+          + "&client_secret=" + encodeURIComponent(c.cs)
+          + "&code=" + encodeURIComponent(code)
+          + "&redirect_uri=" + encodeURIComponent(REDIRECT)
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j.status === 0 && j.body && j.body.refresh_token) {
+        $("exchangeBox").classList.add("hidden");
+        $("successBox").classList.remove("hidden");
+        $("rtText").textContent = j.body.refresh_token;
+      } else {
+        throw new Error(j.error || ("status " + j.status));
+      }
+    }).catch(function (e) {
+      btn.disabled = false; btn.textContent = "Obtenir le refresh_token";
+      var curl = 'curl -d "action=requesttoken&grant_type=authorization_code'
+        + '&client_id=' + c.cid + '&client_secret=' + c.cs
+        + '&code=' + code + '&redirect_uri=' + REDIRECT
+        + '" https://wbsapi.withings.net/v2/oauth2';
+      var fb = $("curlFallback");
+      fb.classList.remove("hidden"); fb.textContent = curl;
+      $("copyCmd").classList.remove("hidden");
+      $("copyCmd").onclick = function () {
+        navigator.clipboard.writeText(curl).then(function () {
+          $("copyCmd").textContent = "✓ Copié";
+        });
+      };
+      $("exchangeHint").innerHTML = '<span class="warn">Échange direct impossible (' + e.message + '). ⚠ Le serveur a peut-être consommé le code malgré l\'erreur : refais l\'autorisation, puis colle la commande curl dans a-Shell dans la foulée.</span>';
     });
   });
 
-  document.getElementById("copyCmd").addEventListener("click", function () {
-    var cmd = buildCurl();
-    if (cmd.indexOf("curl") !== 0) return;
-    navigator.clipboard.writeText(cmd).then(function () {
-      flash(document.getElementById("copyCmd"), "✓ Commande copiée");
+  $("copyRt").addEventListener("click", function () {
+    navigator.clipboard.writeText($("rtText").textContent).then(function () {
+      $("copyRt").textContent = "✓ Copié";
     });
+  });
+
+  $("wipe").addEventListener("click", function () {
+    localStorage.removeItem("withings_csec");
+    $("csec").value = "";
+    $("wipe").textContent = "✓ Secret effacé de cette page";
   });
 })();
 </script>
 </body>
 </html>
-
