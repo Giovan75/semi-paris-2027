@@ -60,8 +60,8 @@ h1{font-size:19px;font-weight:750;letter-spacing:-.3px}
 .block p{font-size:14px;line-height:1.5}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid var(--card-b)}
-.circ li{font-size:13.5px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05);list-style:none;display:flex;justify-content:space-between}
 .circ ul{list-style:none}
+.circ li{font-size:13.5px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05);list-style:none;display:flex;justify-content:space-between}
 .circ li:last-child{border:0}
 .circ li em{font-style:normal;color:var(--mut);font-size:12px}
 .rpe{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
@@ -113,7 +113,7 @@ input.din{width:100%;background:rgba(255,255,255,.07);border:1px solid var(--car
   <div class="note">Marque tes séances ici — les données restent sur ton téléphone. Bouton « Journal » en bas pour exporter/importer <b>seances_log.json</b> (le pont avec le repo GitHub).</div>
 </div>
 
-<div id="view-prog" class="hidden prog" ></div>
+<div id="view-prog" class="hidden prog"></div>
 
 <div class="tabbar">
   <button class="tab on" id="tb-plan" onclick="showTab('plan')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h18M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM8 3v4M16 3v4"/></svg>Plan</button>
@@ -135,7 +135,7 @@ const D=[
 [1,"mer","2026-12-30","09:00","RENFO","Circuit 24 ex.","Gainage 6 · Abdos 6 · Ponts 6 · Hanches 6 · 1 min/ex · réc 15 s","—",30,0],
 [1,"jeu","2026-12-31","09:00","SEUIL","15 min continu","Éch. 12 min · 15 min à 4:30-4:36 · Retour 5 min","4:30-4:36 · FC 168-176",32,6.4],
 [1,"ven","2027-01-01","12:30","PISCINE","Récup active 30 min","Nage souple 60-70 %, pas de séries rapides","—",30,0],
-[1,"sam","2027-01-02","","REPOS","Repos complet","Samedi = repos","","0",0],
+[1,"sam","2027-01-02","","REPOS","Repos complet","Samedi = repos","",0,0],
 [1,"dim","2027-01-03","09:00","SL","Sortie longue 11 km","Endurance · fin 5 min à 4:50","5:15-5:45 · FC 140-155",58,11],
 [2,"lun","2027-01-04","","REPOS","Repos","Pas de séance","",0,0],
 [2,"mar","2027-01-05","09:00","VMA","20×30/30","Éch. 12 min · 20×(30 s / 30 s) · Retour 5 min","4:05-4:12 · FC 178-190",34,6.6],
@@ -204,17 +204,17 @@ const D=[
 const CIRCUIT={Gainage:["Planche classique (frontale)","Planche latérale gauche","Planche latérale droite","Planche inversée sur avant-bras","Planche lat. avec plongées — gauche","Planche lat. avec plongées — droite"],Abdos:["Jambes levées — touches de sol côté à côté","Coupes de pied vélo (bicycles)","Crunchs rameur — deux jambes","Crunchs rameur — une jambe","Crunchs croisés bras/jambe opposés","Hollow hold — bras et jambes levés"],Ponts:["Pont fessier classique","Pont sur une jambe — gauche","Pont sur une jambe — droite","Battements de jambes en position crunch","Descentes de jambes tendues jusqu'à l'angle droit","Cercles de jambes en forme de U"],Hanches:["Couché côté gauche — montées de genou explosives","Couché côté g. — jambe tendue montées/descentes","Couché côté g. — maintien statique jambe tendue","Couché côté droit — clams (montées de genou)","Couché côté d. — jambe tendue montées/descentes","Couché côté d. — maintien statique jambe tendue"]};
 let LOG=JSON.parse(localStorage.getItem("sp27-log")||"{}");
 let curW=1,rpeSel=null,sheetDate=null;
-const JD=["lun","mar","mer","jeu","ven","sam","dim"],MN=["janv.","févr.","mars","avr."];
+const JD=["lun","mar","mer","jeu","ven","sam","dim"],MN=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
 function iso(d){return d.toISOString().slice(0,10)}
 function today(){return iso(new Date())}
-function fmt(d){const x=new Date(d+"T12:00:00");return JD[(x.getDay()+6)%7]+" "+x.getDate()+" "+MN[x.getMonth()-1]}
+function fmt(d){const x=new Date(d+"T12:00:00");return JD[(x.getDay()+6)%7]+" "+x.getDate()+" "+MN[x.getMonth()]}
 function save(){localStorage.setItem("sp27-log",JSON.stringify(LOG))}
-function trainings(){return D.filter(r=>!"REPOS".includes(r[5])&&r[5]!=="REPOS")}
+function trainings(){return D.filter(r=>r[5]!=="REPOS")}
 function doneCount(){return trainings().filter(r=>LOG[r[2]]?.statut==="fait").length}
 function updateHeader(){
   const t=today(),n=trainings().length,d=doneCount();
   let km=0;trainings().forEach(r=>{if(LOG[r[2]]?.statut==="fait")km+=LOG[r[2]].km||r[9]});
-  let seuil=0;D.filter(r=>r[5]==="SEUIL"&&LOG[r[2]]?.statut==="fait").forEach(r=>seuil+=LOG[r[2]].km||r[9]);
+  let seuil=0;D.filter(r=>r[5]==="SEUIL"&&LOG[r[2]]?.statut==="fait").forEach(r=>seuil+=LOG[r[2]].duree_min||r[8]);
   document.getElementById("k-km").textContent=km.toFixed(1).replace(".",",")+" km";
   document.getElementById("k-seuil").textContent=Math.round(seuil)+" min";
   let st=0;for(let i=D.length-1;i>=0;i--){if(D[i][5]==="REPOS")continue;if(LOG[D[i][2]]?.statut==="fait")st++;else break}
@@ -229,7 +229,7 @@ function renderPills(){
   const el=document.getElementById("wpills");el.innerHTML="";
   for(let w=1;w<=10;w++){
     const b=document.createElement("button");b.className="wpill"+(w===curW?" on":"");
-    b.textContent="S"+w;const wd=D.filter(r=>r[0]===w&&!r[5].startsWith("REPOS"));if(wd.length&&wd.every(r=>LOG[r[2]]?.statut==="fait"))b.classList.add("done");
+    b.textContent="S"+w;const wd=D.filter(r=>r[0]===w&&r[5]!=="REPOS");if(wd.length&&wd.every(r=>LOG[r[2]]?.statut==="fait"))b.classList.add("done");
     b.onclick=()=>{curW=w;render()};el.appendChild(b);
   }
 }
@@ -250,7 +250,7 @@ function renderList(){
 function renderProg(){
   const el=document.getElementById("view-prog");el.innerHTML="<div class='wtitle' style='padding-left:0'>Progression par semaine</div>";
   for(let w=1;w<=10;w++){
-    const wd=D.filter(r=>r[0]===w&&!r[5].startsWith("REPOS"));
+    const wd=D.filter(r=>r[0]===w&&r[5]!=="REPOS");
     const plan=wd.reduce((s,r)=>s+r[9],0),don=wd.filter(r=>LOG[r[2]]?.statut==="fait");
     const km=don.reduce((s,r)=>s+(LOG[r[2]].km||r[9]),0),p=plan?Math.min(1,km/plan):0;
     el.insertAdjacentHTML("beforeend",`<div class="pbar"><div class="lbl"><b>S${w} · ${W[w].split("·")[1].trim()}</b><span>${don.length}/${wd.length} séances · ${km.toFixed(1).replace(".",",")}/${plan.toFixed(1).replace(".",",")} km</span></div><div class="track"><div class="fill ${p>=1?"g":""}" style="width:${p*100}%"></div></div></div>`);
@@ -261,7 +261,7 @@ function openSheet(r){
   const[T,,date,time,type,name,desc,pace,dur,km]=r,c=TYPES[type],e=LOG[date]||{};
   sheetDate=date;rpeSel=e.rpe||null;
   let cir="";
-  if(type==="RENFO"){cir=`<div class="block circ"><h4>Circuit (1 min/ex · ${name.includes("24")?(name.includes("15")?"15 s":"10 s"):"15 s"} de récup)</h4>`;
+  if(type==="RENFO"){cir=`<div class="block circ"><h4>Circuit (1 min/ex)</h4>`;
     for(const[s,l]of Object.entries(CIRCUIT)){cir+=`<p style="font-weight:700;color:${c.c};margin:8px 0 2px;font-size:12px">${s}</p><ul>${l.map(x=>`<li>${x}<em>1:00</em></li>`).join("")}</ul>`}
     cir+="</div>";}
   document.getElementById("sheet").innerHTML=`
@@ -270,7 +270,7 @@ function openSheet(r){
   <div class="s-title">${name}</div>
   <div class="s-meta">${dur?dur+" min":"—"}${km?" · "+km+" km":""}</div>
   <div class="block"><h4>Contenu</h4><p>${desc}</p></div>
-  ${pace&&pace!=="—"&&pace!==""?`<div class="block"><h4>Allure & FC cibles</h4><div class="chips">${pace.split("·").map(x=>`<span class="chip">${x.trim()}</span>`).join("")}</div></div>`:""}
+  ${pace&&pace!=="—"?`<div class="block"><h4>Allure & FC cibles</h4><div class="chips">${pace.split("·").map(x=>`<span class="chip">${x.trim()}</span>`).join("")}</div></div>`:""}
   ${cir}
   <div class="block"><h4>Ressenti (RPE /10)</h4><div class="rpe">${Array.from({length:10},(_,i)=>`<button onclick="pick(${i+1})" class="${rpeSel===i+1?"on":""}">${i+1}</button>`).join("")}</div>
   <input class="din" id="pain" placeholder="Douleurs / remarque (optionnel)" value="${e.douleurs||""}"></div>
