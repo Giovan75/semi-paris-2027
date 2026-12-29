@@ -1,1 +1,89 @@
+{
+    "_commentaire": "NE PAS ÉDITER À LA MAIN — écrit chaque soir à 20h par le workflow GitHub Actions (sync.py). Contient la sortie brute de l'API Withings des 7 derniers jours. Structure indicative ci-dessous : la vraie vient de l'API.",
+    "status": 0,
+    "body": {
+      "measuregrps": [
+        {
+          "grpid": 0,
+          "attrib": 0,
+          "date": 1796000000,
+          "category": 1,
+          "measures": [
+            { "type": 1, "unit": -1, "value": 720, "value_int": 7200 },
+            { "type": 9, "unit": -3, "value": 52000, "value_int": 52 },
+            { "type": 11, "unit": 0, "value": 97, "value_int": 97 }
+          ],
+          "created": 1796000100,
+          "deviceid": "0"
+        }
+      ],
+      "activities": [
+        {
+          "date": "2026-12-29",
+          "is_manual": false,
+          "data": {
+            "steps": 11234,
+            "distance": 9200,
+            "elevation": 45,
+            "soft_distance": 0,
+            "sport_distance": 9200,
+            "calories": 680,
+            "total_calories": 2400,
+            "intensity": 4200,
+            "hr_average": 148,
+            "hr_min": 96,
+            "hr_max": 183,
+            "hr_zone_0": 1200,
+            "hr_zone_1": 1400,
+            "hr_zone_2": 1100,
+            "hr_zone_3": 500
+          }
+        }
+      ],
+      "workouts": [
+        {
+          "category": 1,
+          "model": "Withings watch",
+          "startdate": 1796000000,
+          "enddate": 1796001600,
+          "data": {
+            "manual_calories": 650,
+            "distance": 9200,
+            "elevation": 45,
+            "average_speed": 2.55,
+            "intensity": 4200,
+            "pause_duration": 60,
+            "hr_average": 148,
+            "hr_min": 96,
+            "hr_max": 183,
+            "steps": 10250,
+            "hr_zones": [1200, 1400, 1100, 500]
+          }
+        }
+      ]
+    }
+  },
+  "data/seances_log.json": {
+    "_commentaire": "Le journal lisible : une entrée par séance faite, écrite par moi quand tu dis « fait », et relue par les deux pages HTML pour afficher le suivi. C'est le pont entre le raw Withings et l'affichage.",
+    "version": 1,
+    "entries": [
+      {
+        "date": "2026-12-29",
+        "semaine": 1,
+        "type": "VMA",
+        "seance_prevue": "16×30/30",
+        "statut": "fait",
+        "rpe": null,
+        "douleurs": null,
+        "duree_min": null,
+        "km": null,
+        "allure_moyenne": null,
+        "fc_moyenne": null,
+        "fc_max": null,
+        "derive_cardiaque": null,
+        "analysis": "En attente des données Withings."
+      }
+    ]
+  }
+}
 
