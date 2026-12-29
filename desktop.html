@@ -282,5 +282,189 @@ function doImport(ev){const f=ev.target.files[0];if(!f)return;const rd=new FileR
 })();
 function render(){renderNav();renderWeek()}
 </script>
+<style>
+  #sf-btn {
+    position: fixed; right: 20px; bottom: 20px; z-index: 9998;
+    padding: 14px 22px; border: none; border-radius: 999px;
+    background: #6d4aff; color: #fff; font-size: 15px; font-weight: 600;
+    font-family: -apple-system, "SF Pro Text", Helvetica, sans-serif;
+    box-shadow: 0 6px 20px rgba(109,74,255,.4); cursor: pointer;
+  }
+  #sf-btn:active { opacity: .8; }
+  #sf-panel {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(0,0,0,.55);
+    display: none; align-items: flex-end; justify-content: center;
+    font-family: -apple-system, "SF Pro Text", Helvetica, sans-serif;
+  }
+  #sf-panel.open { display: flex; }
+  #sf-card {
+    background: #17161f; color: #e8e6f0; width: 100%;
+    max-width: 420px; border-radius: 20px 20px 0 0;
+    padding: 24px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+  #sf-card h3 { margin: 0 0 4px; font-size: 17px; }
+  #sf-card .sf-sub { margin: 0 0 16px; color: #8a86a0; font-size: 13px; }
+  #sf-rpe {
+    width: 100%; padding: 12px; margin-bottom: 10px;
+    background: #0d0d14; border: 1px solid #2a2838;
+    border-radius: 10px; color: #e8e6f0; font-size: 16px;
+    -webkit-appearance: none; appearance: none;
+  }
+  #sf-rpe option { background: #17161f; }
+  #sf-note {
+    width: 100%; padding: 12px; margin-bottom: 14px;
+    background: #0d0d14; border: 1px solid #2a2838;
+    border-radius: 10px; color: #e8e6f0; font-size: 15px;
+  }
+  .sf-row { display: flex; gap: 10px; }
+  .sf-btn {
+    flex: 1; padding: 14px; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 600; cursor: pointer;
+  }
+  .sf-primary { background: #6d4aff; color: #fff; }
+  .sf-secondary { background: #2a2838; color: #e8e6f0; }
+  .sf-btn:disabled { opacity: .5; }
+  #sf-status { margin-top: 12px; font-size: 13px; color: #8a86a0; text-align: center; min-height: 18px; }
+  #sf-status.ok { color: #58d68d; }
+  #sf-status.err { color: #ff6b6b; }
+</style>
+
+<button id="sf-btn">✓ Séance faite</button>
+
+<div id="sf-panel">
+  <div id="sf-card">
+    <h3>Séance du jour faite ?</h3>
+    <p class="sf-sub" id="sf-date"></p>
+    <select id="sf-rpe">
+      <option value="">RPE — ressenti (optionnel)</option>
+      <option value="1">1 — très facile</option>
+      <option value="2">2 — facile</option>
+      <option value="3">3 — facile</option>
+      <option value="4">4 — confortable</option>
+      <option value="5">5 — modéré</option>
+      <option value="6">6 — soutenu</option>
+      <option value="7">7 — dur</option>
+      <option value="8">8 — très dur</option>
+      <option value="9">9 — extrême</option>
+      <option value="10">10 — max</option>
+    </select>
+    <input id="sf-note" type="text" placeholder="Douleurs / remarque (optionnel)">
+    <div class="sf-row">
+      <button class="sf-btn sf-secondary" id="sf-cancel">Annuler</button>
+      <button class="sf-btn sf-primary" id="sf-send">Envoyer « fait »</button>
+    </div>
+    <div id="sf-status"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var OWNER = "giovan75", REPO = "semi-paris-2027", BRANCH = "main";
+  var PATH = "data/signals.json";
+  var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/" + PATH;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var status = function (msg, cls) {
+    $("sf-status").textContent = msg;
+    $("sf-status").className = cls || "";
+  };
+
+  // Date du jour en heure de Paris (format ISO court)
+  function todayParis() {
+    return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Paris" }).format(new Date());
+  }
+  $("sf-date").textContent = "Séance du " + todayParis();
+
+  function getPat() {
+    return localStorage.getItem("gh_pat") || "";
+  }
+
+  function b64(s) {
+    return btoa(unescape(encodeURIComponent(s)));
+  }
+
+  $("sf-btn").addEventListener("click", function () {
+    if (!getPat()) {
+      var t = prompt(
+        "Token GitHub (GH_PAT) — demandé une seule fois, stocké sur cet appareil uniquement.\n" +
+        "Colle ton fine-grained PAT (github_pat_...) avec permission Contents: read/write :"
+      );
+      if (!t) return;
+      localStorage.setItem("gh_pat", t.trim());
+    }
+    $("sf-panel").classList.add("open");
+    status("");
+  });
+
+  $("sf-cancel").addEventListener("click", function () {
+    $("sf-panel").classList.remove("open");
+  });
+
+  $("sf-panel").addEventListener("click", function (e) {
+    if (e.target === this) this.classList.remove("open");
+  });
+
+  $("sf-send").addEventListener("click", function () {
+    var pat = getPat();
+    if (!pat) { status("Token manquant.", "err"); return; }
+    var btn = $("sf-send");
+    btn.disabled = true;
+    status("Envoi…");
+
+    // 1) Lire le fichier existant (404 = première fois, ok)
+    fetch(API + "?ref=" + BRANCH, {
+      headers: { Authorization: "Bearer " + pat, Accept: "application/vnd.github+json" }
+    }).then(function (r) {
+      if (r.status === 404) return { sha: null, entries: [] };
+      if (!r.ok) throw new Error("lecture (" + r.status + ")");
+      return r.json().then(function (j) {
+        var cur = {};
+        try { cur = JSON.parse(decodeURIComponent(escape(atob(j.content)))); } catch (e) {}
+        return { sha: j.sha, entries: cur.entries || [] };
+      });
+    }).then(function (f) {
+      // 2) Anti double-clic : signalement déjà présent aujourd'hui ?
+      var d = todayParis();
+      var deja = f.entries.some(function (e) { return e.date === d; });
+      if (deja && !confirm("La séance du " + d + " est déjà signalée. Signaler quand même ?")) {
+        btn.disabled = false; status(""); throw { silent: true };
+      }
+      f.entries.push({
+        date: d,
+        signale_le: new Date().toISOString(),
+        rpe: $("sf-rpe").value || null,
+        note: $("sf-note").value.trim() || null,
+        page: location.pathname
+      });
+
+      // 3) Commit du fichier signal → déclenche le workflow (trigger push)
+      return fetch(API, {
+        method: "PUT",
+        headers: { Authorization: "Bearer " + pat, Accept: "application/vnd.github+json" },
+        body: JSON.stringify({
+          message: "fait — " + d + ($("sf-rpe").value ? " (RPE " + $("sf-rpe").value + ")" : ""),
+          content: b64(JSON.stringify({ entries: f.entries }, null, 2)),
+          branch: BRANCH,
+          sha: f.sha
+        })
+      }).then(function (r) {
+        if (!r.ok) return r.json().then(function (j) {
+          throw new Error((j && j.message) ? j.message : ("commit (" + r.status + ")"));
+        });
+      });
+    }).then(function () {
+      status("✓ Envoyé ! Données Withings en cours de synchro (~1 min).", "ok");
+      $("sf-rpe").value = ""; $("sf-note").value = "";
+      setTimeout(function () { $("sf-panel").classList.remove("open"); }, 2500);
+    }).catch(function (e) {
+      if (e && e.silent) return;
+      status("✗ " + (e.message || e), "err");
+    }).finally(function () {
+      btn.disabled = false;
+    });
+  });
+})();
+</script>
 </body>
 </html>
