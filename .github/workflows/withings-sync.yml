@@ -16,6 +16,7 @@ jobs:
           CID: ${{ secrets.WITHINGS_CLIENT_ID }}
           CSECRET: ${{ secrets.WITHINGS_CLIENT_SECRET }}
           RTOKEN: ${{ secrets.WITHINGS_REFRESH_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
       - run: |
           git config user.name  "withings-bot"
           git config user.email "bot@users.noreply.github.com"
