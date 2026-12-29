@@ -1,1 +1,24 @@
+{
+    "_commentaire": "Le journal lisible : une entrée par séance faite, écrite par moi quand tu dis « fait », et relue par les deux pages HTML pour afficher le suivi. C'est le pont entre le raw Withings et l'affichage.",
+    "version": 1,
+    "entries": [
+      {
+        "date": "2026-12-29",
+        "semaine": 1,
+        "type": "VMA",
+        "seance_prevue": "16×30/30",
+        "statut": "fait",
+        "rpe": null,
+        "douleurs": null,
+        "duree_min": null,
+        "km": null,
+        "allure_moyenne": null,
+        "fc_moyenne": null,
+        "fc_max": null,
+        "derive_cardiaque": null,
+        "analysis": "En attente des données Withings."
+      }
+    ]
+  }
+}
 
